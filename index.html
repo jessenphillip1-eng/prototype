@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projektoversigt – prototype</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+:root{--bg:#f3f4f6;--panel:#fff;--ink:#1f2933;--mute:#5f6b7a;--line:#d9dde3;--blue:#2f6fdb;--green:#2e9b4f;--orange:#f08a1c;--red:#d33b3b;--grey:#8b8f96}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--panel:#1d232a;--ink:#e8ebef;--mute:#9aa5b1;--line:#333c46}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 0 2px}
+header p{margin:0;color:var(--mute);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.filters button{display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+main{display:grid;grid-template-columns:330px 1fr;height:calc(100vh - 118px);min-height:480px}
+aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel)}
+#map{height:100%;min-height:360px}
+.item{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover,.item.sel{background:var(--bg)}
+.item b{display:block}.item small{color:var(--mute)}
+.item .dot{margin-top:5px}
+.detail{padding:14px 16px;border-bottom:2px solid var(--line)}
+.detail h2{font-size:16px;margin:0 0 8px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 12px}
+.detail dt{color:var(--mute)}.detail dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.links button{padding:7px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
+.links a:hover,.links button:hover{border-color:var(--ink)}
+.pin{display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.note{padding:12px 16px;color:var(--mute);font-size:13px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#map{order:-1}aside{border-right:0}}
+</style>
+</head>
+<body>
+<header><h1>Lillebælt Tagservice – projektoversigt</h1><p>Prototype med fiktive eksempeldata. Ingen rigtige kundeoplysninger.</p></header>
+<nav class="filters" id="filters" aria-label="Filtrer på status"></nav>
+<main>
+<aside><div id="detail"></div><div id="list"></div><p class="note">Kortet kræver internet. Prototypen gemmer ikke ændringer.</p></aside>
+<div id="map" role="application" aria-label="Kort over projekter"></div>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const S={
+ tilbud:{t:"Tilbud",c:"var(--blue)"},
+ aktiv:{t:"Aktiv (godkendt)",c:"var(--green)"},
+ hold:{t:"På hold",c:"var(--orange)"},
+ ikkefak:{t:"Afsluttet, ikke faktureret",c:"var(--red)"},
+ fak:{t:"Afsluttet og faktureret",c:"var(--grey)"}
+};
+const P=[
+ {adr:"Eksempelvej 12",pnr:"7100",by:"Vejle",kunde:"Eksempel Hansen",tlf:"12 34 56 78",ansv:"Medarbejder A",opg:"Tagpap 2 lag, fodblik i zink",m2:140,s:"aktiv",ll:[55.709,9.536]},
+ {adr:"Prøvegade 3",pnr:"6000",by:"Kolding",kunde:"Prøve Jensen",tlf:"23 45 67 89",ansv:"Medarbejder B",opg:"Tagpap 1 lag, vindskeder i aluminium",m2:85,s:"tilbud",ll:[55.490,9.472]},
+ {adr:"Testvej 7",pnr:"7000",by:"Fredericia",kunde:"Test A/S",tlf:"34 56 78 90",ansv:"Medarbejder A",opg:"Tagpap 2 lag, kapsler i zink",m2:320,s:"aktiv",ll:[55.566,9.752]},
+ {adr:"Demostræde 21",pnr:"5000",by:"Odense",kunde:"Demo Nielsen",tlf:"45 67 89 01",ansv:"Medarbejder C",opg:"Tagpap 2 lag, fodblik og vindskeder",m2:210,s:"hold",ll:[55.396,10.388]},
+ {adr:"Mønsterhaven 5",pnr:"8000",by:"Aarhus",kunde:"Mønster Pedersen",tlf:"56 78 90 12",ansv:"Medarbejder B",opg:"Tagpap 1 lag",m2:60,s:"ikkefak",ll:[56.157,10.211]},
+ {adr:"Skabelonvej 9",pnr:"5500",by:"Middelfart",kunde:"Skabelon ApS",tlf:"67 89 01 23",ansv:"Medarbejder C",opg:"Tagpap 2 lag, alt blik i aluminium",m2:450,s:"ikkefak",ll:[55.506,9.730]},
+ {adr:"Eksempelallé 14",pnr:"6700",by:"Esbjerg",kunde:"Eksempel Madsen",tlf:"78 90 12 34",ansv:"Medarbejder A",opg:"Tagpap 2 lag, fodblik i zink",m2:175,s:"fak",ll:[55.476,8.459]},
+ {adr:"Prøveparken 2",pnr:"9000",by:"Aalborg",kunde:"Prøve & Søn",tlf:"89 01 23 45",ansv:"Medarbejder B",opg:"Tagpap 1 lag, kapsler i aluminium",m2:95,s:"tilbud",ll:[57.048,9.919]},
+ {adr:"Demovænget 18",pnr:"7200",by:"Grindsted",kunde:"Demo Larsen",tlf:"90 12 34 56",ansv:"Medarbejder C",opg:"Tagpap 2 lag",m2:130,s:"fak",ll:[55.753,8.926]},
+ {adr:"Testbakken 4",pnr:"4000",by:"Roskilde",kunde:"Test Andersen",tlf:"01 23 45 67",ansv:"Medarbejder A",opg:"Tagpap 2 lag, vindskeder i zink",m2:260,s:"aktiv",ll:[55.642,12.087]}
+];
+const map=L.map("map").setView([55.9,10.0],7);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap-bidragydere"}).addTo(map);
+let filter=null,selected=null;
+const col=s=>getComputedStyle(document.documentElement).getPropertyValue(S[s].c.slice(4,-1)).trim();
+P.forEach((p,i)=>{
+ p.id=i;
+ p.m=L.marker(p.ll,{icon:L.divIcon({className:"",html:'<span class="pin" style="background:'+S[p.s].c+'"></span>',iconSize:[22,22],iconAnchor:[11,11]}),title:p.adr}).on("click",()=>select(i));
+});
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+function openSite(url,adr){
+ try{navigator.clipboard.writeText(adr)}catch(e){}
+ toast("Adressen er kopieret – indsæt den på siden");
+ window.open(url,"_blank","noopener");
+}
+function renderFilters(){
+ const f=document.getElementById("filters");
+ const btn=(k,label,color,n)=>'<button data-k="'+k+'" aria-pressed="'+(filter===(k==="alle"?null:k))+'">'+(color?'<span class="dot" style="background:'+color+'"></span>':"")+label+" ("+n+")</button>";
+ f.innerHTML=btn("alle","Alle",null,P.length)+Object.keys(S).map(k=>btn(k,S[k].t,S[k].c,P.filter(p=>p.s===k).length)).join("");
+ f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.k==="alle"?null:b.dataset.k;if(selected!==null&&filter&&P[selected].s!==filter)selected=null;refresh()});
+}
+function refresh(){
+ renderFilters();
+ const vis=P.filter(p=>!filter||p.s===filter);
+ P.forEach(p=>vis.includes(p)?p.m.addTo(map):p.m.remove());
+ document.getElementById("list").innerHTML=vis.length?vis.map(p=>'<div class="item'+(p.id===selected?" sel":"")+'" tabindex="0" role="button" data-i="'+p.id+'"><span class="dot" style="background:'+S[p.s].c+'"></span><span><b>'+p.adr+", "+p.by+"</b><small>"+p.kunde+" · "+S[p.s].t+"</small></span></div>").join(""):'<p class="note">Ingen projekter med den status.</p>';
+ document.querySelectorAll(".item").forEach(e=>{e.onclick=()=>select(+e.dataset.i);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(+e.dataset.i)}}});
+ renderDetail();
+}
+function renderDetail(){
+ const d=document.getElementById("detail");
+ if(selected===null){d.innerHTML="";return}
+ const p=P[selected],a=p.adr+", "+p.pnr+" "+p.by;
+ d.innerHTML='<div class="detail"><h2>'+p.adr+", "+p.by+'</h2><dl><dt>Status</dt><dd>'+S[p.s].t+"</dd><dt>Kunde</dt><dd>"+p.kunde+"</dd><dt>Telefon</dt><dd>"+p.tlf+"</dd><dt>Udfører</dt><dd>"+p.ansv+"</dd><dt>Opgave</dt><dd>"+p.opg+"</dd><dt>Areal</dt><dd>"+p.m2+' m²</dd></dl><div class="links"><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+p.ll[0]+","+p.ll[1]+'" target="_blank" rel="noopener">Street View</a><button id="sf">Skråfoto</button><button id="kr">Krak</button></div></div>';
+ document.getElementById("sf").onclick=()=>openSite("https://skraafoto.com/",a);
+ document.getElementById("kr").onclick=()=>openSite("https://krak.dk/",a);
+}
+function select(i){selected=i;if(filter&&P[i].s!==filter)filter=null;map.flyTo(P[i].ll,Math.max(map.getZoom(),11),{duration:.6});refresh()}
+refresh();
+</script>
+</body>
+</html>
