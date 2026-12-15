@@ -10,152 +10,195 @@
 @media (prefers-color-scheme:dark){:root{--bg:#14181d;--panel:#1d232a;--ink:#e8ebef;--mute:#9aa5b1;--line:#333c46}}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
-h1{font-size:18px;margin:0 0 2px}
-header p{margin:0;color:var(--mute);font-size:13px}
-button,input,select{font:inherit;color:var(--ink)}
-button{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
-button:hover{border-color:var(--ink)}
-button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.filters{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
-.filters button{display:flex;align-items:center;gap:7px}
-.filters button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 8px}
+header p{margin:0;color:var(--mute);font-size:12px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button,.btn{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer;display:inline-block;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:disabled{opacity:.6;cursor:wait}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.danger{background:var(--red);border-color:var(--red);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar button[aria-pressed=true],.tabs button[aria-selected=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bar button{display:flex;align-items:center;gap:7px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
-main{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 126px);min-height:480px}
+#q{flex:1;min-width:160px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+main{display:grid;grid-template-columns:350px 1fr;height:calc(100vh - 150px);min-height:480px}
 aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel)}
-#map{height:100%;min-height:360px}
-#map.pick{cursor:crosshair}
-.item{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+#map{height:100%;min-height:360px}#map.pick{cursor:crosshair}
+.item{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer;align-items:flex-start}
 .item:hover,.item.sel{background:var(--bg)}
-.item b{display:block}.item small{color:var(--mute)}
+.item b{display:block}small,.mute{color:var(--mute)}
 .item .dot{margin-top:5px}
+.page{padding:14px 16px;max-width:760px}
 .detail{padding:14px 16px;border-bottom:2px solid var(--line)}
-.detail h2{font-size:16px;margin:0 0 8px}
-.detail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 12px}
-.detail dt{color:var(--mute)}.detail dd{margin:0}
-.links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{padding:7px 11px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
-.links a:hover{border-color:var(--ink)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 12px}
+dt{color:var(--mute)}dd{margin:0;white-space:pre-line}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .pin{display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
-.note{padding:12px 16px;color:var(--mute);font-size:13px}
+ul.n{list-style:none;padding:0;margin:0 0 8px}ul.n li{padding:6px 0;border-bottom:1px solid var(--line)}
+.th{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.th img{width:64px;height:64px;object-fit:cover;border-radius:6px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:2000}
 #toast.on{opacity:1}
-dialog{width:min(640px,94vw);border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:18px}
+dialog{width:min(680px,95vw);max-height:94vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h2{margin:0 0 12px;font-size:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
 label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
-input,select{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-fieldset{margin:12px 0;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-.chk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
-.chk label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:15px}
-.chk input{width:auto}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
-.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-#pos{font-size:13px;color:var(--mute)}
+label.inl{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:15px}
+input,select,textarea{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+input[type=checkbox]{width:auto}
+fieldset{margin:10px 0;border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.bs{margin:8px 0;padding:8px 10px;background:var(--bg);border-radius:6px}.bs b{display:block;margin-bottom:6px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#map{order:-1}aside{border-right:0}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div><h1>Lillebælt Tagservice – projektoversigt</h1><p>Prototype. Brug kun fiktive data. Ændringer gemmes kun i denne browser.</p></div><button class="primary" id="new">+ Nyt projekt</button></header>
-<nav class="filters" id="filters" aria-label="Filtrer på status"></nav>
-<main>
-<aside><div id="detail"></div><div id="list"></div><p class="note">Kortet kræver internet. <a href="#" id="reset">Nulstil til eksempeldata</a></p></aside>
-<div id="map" role="application" aria-label="Kort over projekter"></div>
-</main>
-<dialog id="dlg"><form id="f"><h2>Nyt projekt</h2>
-<div class="grid">
-<label>Adresse<input name="adr" required></label>
-<label>Postnr.<input name="pnr" required inputmode="numeric" pattern="[0-9]{4}"></label>
-<label>By<input name="by" required></label>
-<label>Kundens navn<input name="kunde" required></label>
-<label>Kundens telefon<input name="tlf" type="tel"></label>
-<label>Status<select name="s"></select></label>
-<label>Samarbejdspartner (hvis underleverandør)<input name="part"></label>
-<label>Partnerens telefon<input name="partTlf" type="tel"></label>
-<label>Oprettet af<input name="opret"></label>
-<label>Udføres af<input name="udf"></label>
-<label>Areal (m²)<input name="m2" type="number" min="0"></label>
-<label>Tagpap<select name="lag"><option>1 lag</option><option>2 lag</option></select></label>
-</div>
-<fieldset><legend>Blik</legend>
-<div class="chk"><label><input type="checkbox" name="blik" value="Fodblik">Fodblik</label><label><input type="checkbox" name="blik" value="Vindskeder">Vindskeder</label><label><input type="checkbox" name="blik" value="Kapsler">Kapsler</label><label><input type="checkbox" name="blik" value="Andet blik">Andet</label></div>
-<div class="grid"><label>Materiale<select name="mat"><option>Aluminium</option><option>Zink</option></select></label><label>Størrelse<input name="str" placeholder="fx 25 cm"></label></div>
-</fieldset>
-<div class="row"><button type="button" id="geo">Find adressen på kortet</button><button type="button" id="pick">Vælg på kortet</button><span id="pos">Position er ikke sat</span></div>
-<div class="actions"><button type="button" id="cancel">Annuller</button><button class="primary">Gem projekt</button></div>
-</form></dialog>
+<header><div><h1>Lillebælt Tagservice – projektoversigt</h1><p>Prototype. Brug kun fiktive data. Gemmes kun i denne browser.</p></div>
+<div class="acts" style="margin:0"><label class="inl">Du er: <select id="me" style="width:auto"></select></label><button class="primary" id="new">+ Nyt projekt</button></div></header>
+<nav class="bar tabs" id="tabs"></nav>
+<section id="v-kort"><div class="bar" id="filters"></div><div class="bar"><input id="q" type="search" placeholder="Søg på kunde, adresse, by eller telefon"></div>
+<main><aside><div id="detail"></div><div id="list"></div><p class="page mute"><a href="#" id="reset">Nulstil til eksempeldata</a></p></aside><div id="map" role="application" aria-label="Kort"></div></main></section>
+<section id="v-aft" class="page" hidden></section>
+<section id="v-del" class="page" hidden></section>
+<section id="v-adg" class="page" hidden></section>
+<dialog id="dlg"><form id="f"></form></dialog>
+<dialog id="lb"><img id="lbi" alt="" style="max-width:100%"><div class="acts"><button id="lbc">Luk</button><button id="lbd">Slet foto</button></div></dialog>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
-const S={tilbud:{t:"Tilbud",c:"var(--blue)"},aktiv:{t:"Aktiv (godkendt)",c:"var(--green)"},hold:{t:"På hold",c:"var(--orange)"},ikkefak:{t:"Afsluttet, ikke faktureret",c:"var(--red)"},fak:{t:"Afsluttet og faktureret",c:"var(--grey)"}};
-const SAMPLE=[
-{adr:"Eksempelvej 12",pnr:"7100",by:"Vejle",kunde:"Eksempel Hansen",tlf:"12 34 56 78",ansv:"Medarbejder A",opg:"2 lag tagpap, fodblik i zink",m2:140,s:"aktiv",ll:[55.709,9.536]},
-{adr:"Prøvegade 3",pnr:"6000",by:"Kolding",kunde:"Prøve Jensen",tlf:"23 45 67 89",ansv:"Medarbejder B",opg:"1 lag tagpap, vindskeder i aluminium",m2:85,s:"tilbud",ll:[55.490,9.472]},
-{adr:"Testvej 7",pnr:"7000",by:"Fredericia",kunde:"Test A/S",tlf:"34 56 78 90",ansv:"Medarbejder A",opg:"2 lag tagpap, kapsler i zink",m2:320,s:"aktiv",ll:[55.566,9.752]},
-{adr:"Demostræde 21",pnr:"5000",by:"Odense",kunde:"Demo Nielsen",tlf:"45 67 89 01",ansv:"Medarbejder C",opg:"2 lag tagpap, fodblik og vindskeder",m2:210,s:"hold",ll:[55.396,10.388]},
-{adr:"Mønsterhaven 5",pnr:"8000",by:"Aarhus",kunde:"Mønster Pedersen",tlf:"56 78 90 12",ansv:"Medarbejder B",opg:"1 lag tagpap",m2:60,s:"ikkefak",ll:[56.157,10.211]},
-{adr:"Skabelonvej 9",pnr:"5500",by:"Middelfart",kunde:"Skabelon ApS",tlf:"67 89 01 23",ansv:"Medarbejder C",opg:"2 lag tagpap, alt blik i aluminium",m2:450,s:"ikkefak",ll:[55.506,9.730]},
-{adr:"Eksempelallé 14",pnr:"6700",by:"Esbjerg",kunde:"Eksempel Madsen",tlf:"78 90 12 34",ansv:"Medarbejder A",opg:"2 lag tagpap, fodblik i zink",m2:175,s:"fak",ll:[55.476,8.459]},
-{adr:"Prøveparken 2",pnr:"9000",by:"Aalborg",kunde:"Prøve & Søn",tlf:"89 01 23 45",ansv:"Medarbejder B",opg:"1 lag tagpap, kapsler i aluminium",m2:95,s:"tilbud",ll:[57.048,9.919]}
-];
-const KEY="tagprojekter";
-function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return JSON.parse(JSON.stringify(SAMPLE))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(P.map(({m,id,...r})=>r)))}catch(e){toast("Kunne ikke gemme i browseren")}}
+const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let P=load(),filter=null,selected=null,newLL=null,picking=false,tmp=null;
+const S={tilbud:{t:"Tilbud",c:"var(--blue)"},aktiv:{t:"Aktiv (godkendt)",c:"var(--green)"},hold:{t:"På hold",c:"var(--orange)"},ikkefak:{t:"Afsluttet, ikke faktureret",c:"var(--red)"},fak:{t:"Afsluttet og faktureret",c:"var(--grey)"}};
+const BL={fod:"Fodblik",vind:"Vindskeder",kap:"Kapsler",ind:"Indskud"};
+const BF=[["tyk","Tykkelse"],["mat","Materiale"],["far","Farve"],["str","Størrelse"]];
+const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+const B0=()=>({fod:{on:0},vind:{on:0},kap:{on:0},ind:{on:0}});
+const mkS=(adr,pnr,by,kunde,tlf,ansv,m2,s,ll,x)=>Object.assign({id:"s"+pnr,adr,pnr,by,kunde,tlf,part:"",partTlf:"",opret:"Ejer",ansv,m2,s,ll,lag:"2 lag",special:0,pap:"",blik:B0(),tilbud:"",tilbudDato:"",fakNr:"",aftDato:"",aftTid:"",aftTekst:"",noter:[],fotos:[],del:0},x||{});
+function SAMPLE(){const b=B0();b.fod={on:1,tyk:"0,7 mm",mat:"Zink",far:"",str:"25 cm"};b.vind={on:1,tyk:"0,7 mm",mat:"Zink",far:"Sort",str:"15 cm"};
+return[
+mkS("Eksempelvej 12","7100","Vejle","Eksempel Hansen","12 34 56 78","Medarbejder 1",140,"aktiv",[55.709,9.536],{pap:"Standard 2 lag",blik:b,aftDato:day(2),aftTid:"08:00",aftTekst:"Start på opgaven",noter:[{t:Date.now()-864e5,by:"Ejer",x:"Kunden vil gerne have, at vi starter tidligt."}]}),
+mkS("Prøvegade 3","6000","Kolding","Prøve Jensen","23 45 67 89","Medarbejder 2",85,"tilbud",[55.490,9.472],{lag:"1 lag",tilbud:"48500",tilbudDato:day(-3),aftDato:day(5),aftTid:"10:30",aftTekst:"Opmåling hos kunden"}),
+mkS("Testvej 7","7000","Fredericia","Test A/S","34 56 78 90","Medarbejder 1",320,"aktiv",[55.566,9.752],{part:"Eksempel Tømrer ApS",partTlf:"45 12 12 12",special:1,pap:"Grå specialpap"}),
+mkS("Demostræde 21","5000","Odense","Demo Nielsen","45 67 89 01","Medarbejder 2",210,"hold",[55.396,10.388],{noter:[{t:Date.now()-2*864e5,by:"Medarbejder 2",x:"På pause, venter på levering af blik."}]}),
+mkS("Mønsterhaven 5","8000","Aarhus","Mønster Pedersen","56 78 90 12","Medarbejder 1",60,"ikkefak",[56.157,10.211],{lag:"1 lag",tilbud:"31200",tilbudDato:day(-30)}),
+mkS("Eksempelallé 14","6700","Esbjerg","Eksempel Madsen","78 90 12 34","Ejer",175,"fak",[55.476,8.459],{tilbud:"62000",tilbudDato:day(-60),fakNr:"1042"})]}
+function ld(k,d){try{const r=localStorage.getItem(k);if(r)return JSON.parse(r)}catch(e){}return d}
+const U0=()=>[{n:"Ejer",o:1},{n:"Medarbejder 1",e:1,d:0},{n:"Medarbejder 2",e:1,d:0}];
+let P=ld("tp_p",null)||SAMPLE(),U=ld("tp_u",null)||U0(),me=ld("tp_me","Ejer");
+if(!U.some(u=>u.n===me))me=U[0].n;
+P=P.filter(p=>!p.del||Date.now()-p.del<6048e5);
+let view="kort",filter=null,q="",selected=null,newLL=null,picking=false,tmp=null,editId=null,lbP=null,lbI=0;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
+function sv(){try{localStorage.setItem("tp_p",JSON.stringify(P.map(({m,...r})=>r)));localStorage.setItem("tp_u",JSON.stringify(U));localStorage.setItem("tp_me",me)}catch(e){toast("Kunne ikke gemme (browserens lager er måske fuldt)")}}
+const cu=()=>U.find(u=>u.n===me);
+const can=k=>{const u=cu();return !!(u.o||u[k])};
+const dt=t=>new Date(t).toLocaleString("da-DK",{dateStyle:"short",timeStyle:"short"});
+const dd=s=>s?new Date(s).toLocaleDateString("da-DK",{weekday:"short",day:"numeric",month:"short"}):"";
+const kr=v=>v?Number(v).toLocaleString("da-DK")+" kr.":"";
 const map=L.map("map").setView([55.9,10.0],7);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap-bidragydere"}).addTo(map);
-function mk(){P.forEach((p,i)=>{p.id=i;if(p.m)p.m.remove();p.m=L.marker(p.ll,{icon:L.divIcon({className:"",html:'<span class="pin" style="background:'+S[p.s].c+'"></span>',iconSize:[22,22],iconAnchor:[11,11]}),title:p.adr}).on("click",()=>select(i))})}
-function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
-function openSite(url,adr){try{navigator.clipboard.writeText(adr)}catch(e){}toast("Adressen er kopieret – indsæt den på siden");window.open(url,"_blank","noopener")}
-function renderFilters(){
-const f=document.getElementById("filters");
-const btn=(k,label,color,n)=>'<button data-k="'+k+'" aria-pressed="'+(filter===(k==="alle"?null:k))+'">'+(color?'<span class="dot" style="background:'+color+'"></span>':"")+label+" ("+n+")</button>";
-f.innerHTML=btn("alle","Alle",null,P.length)+Object.keys(S).map(k=>btn(k,S[k].t,S[k].c,P.filter(p=>p.s===k).length)).join("");
-f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.k==="alle"?null:b.dataset.k;if(selected!==null&&filter&&P[selected].s!==filter)selected=null;refresh()})}
-function refresh(){
-renderFilters();
-const vis=P.filter(p=>!filter||p.s===filter);
-P.forEach(p=>vis.includes(p)?p.m.addTo(map):p.m.remove());
-document.getElementById("list").innerHTML=vis.length?vis.map(p=>'<div class="item'+(p.id===selected?" sel":"")+'" tabindex="0" role="button" data-i="'+p.id+'"><span class="dot" style="background:'+S[p.s].c+'"></span><span><b>'+esc(p.adr)+", "+esc(p.by)+"</b><small>"+esc(p.kunde)+" · "+S[p.s].t+"</small></span></div>").join(""):'<p class="note">Ingen projekter med den status.</p>';
-document.querySelectorAll(".item").forEach(e=>{e.onclick=()=>select(+e.dataset.i);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(+e.dataset.i)}}});
-renderDetail()}
-function renderDetail(){
-const d=document.getElementById("detail");
-if(selected===null){d.innerHTML="";return}
-const p=P[selected],a=p.adr+", "+(p.pnr||"")+" "+p.by,row=(k,v)=>v?"<dt>"+k+"</dt><dd>"+esc(v)+"</dd>":"";
-d.innerHTML='<div class="detail"><h2>'+esc(p.adr)+", "+esc(p.by)+'</h2><dl><dt>Status</dt><dd><select id="st">'+Object.keys(S).map(k=>'<option value="'+k+'"'+(k===p.s?" selected":"")+">"+S[k].t+"</option>").join("")+"</select></dd>"+row("Kunde",p.kunde)+row("Telefon",p.tlf)+row("Partner",p.part)+row("Partner tlf.",p.partTlf)+row("Oprettet af",p.opret)+row("Udfører",p.ansv)+row("Opgave",p.opg)+row("Areal",p.m2?p.m2+" m²":"")+'</dl><div class="links"><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+p.ll[0]+","+p.ll[1]+'" target="_blank" rel="noopener">Street View</a><button id="sf">Skråfoto</button><button id="kr">Krak</button><button id="del">Slet projekt</button></div></div>';
-document.getElementById("st").onchange=e=>{p.s=e.target.value;mk();save();refresh()};
-document.getElementById("sf").onclick=()=>openSite("https://skraafoto.com/",a);
-document.getElementById("kr").onclick=()=>openSite("https://krak.dk/",a);
-document.getElementById("del").onclick=()=>{if(confirm("Slet dette projekt?")){P.splice(selected,1);selected=null;mk();save();refresh()}}}
-function select(i){selected=i;if(filter&&P[i].s!==filter)filter=null;map.flyTo(P[i].ll,Math.max(map.getZoom(),11),{duration:.6});refresh()}
-const dlg=document.getElementById("dlg"),f=document.getElementById("f"),pos=document.getElementById("pos");
-f.s.innerHTML=Object.keys(S).map(k=>'<option value="'+k+'">'+S[k].t+"</option>").join("");
-function setPos(ll){newLL=ll;pos.textContent=ll?"Position fundet ("+ll[0].toFixed(4)+", "+ll[1].toFixed(4)+")":"Position er ikke sat";if(tmp)tmp.remove();if(ll){tmp=L.circleMarker(ll,{radius:9}).addTo(map)}}
-document.getElementById("new").onclick=()=>{f.reset();setPos(null);dlg.showModal()};
-document.getElementById("cancel").onclick=()=>{if(tmp)tmp.remove();dlg.close()};
-document.getElementById("geo").onclick=async()=>{
-const q=[f.adr.value,f.pnr.value,f.by.value].join(" ").trim();
-if(!f.adr.value||!f.by.value){pos.textContent="Skriv adresse og by først";return}
-pos.textContent="Søger …";
-try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=dk&q="+encodeURIComponent(q));const j=await r.json();
-if(j[0]){setPos([+j[0].lat,+j[0].lon])}else{setPos(null);pos.textContent="Adressen blev ikke fundet. Prøv igen, eller vælg på kortet."}}
-catch(e){setPos(null);pos.textContent="Opslag mislykkedes. Vælg på kortet i stedet."}};
-document.getElementById("pick").onclick=()=>{picking=true;dlg.close();document.getElementById("map").classList.add("pick");toast("Klik på kortet, hvor projektet ligger")};
-map.on("click",e=>{if(!picking)return;picking=false;document.getElementById("map").classList.remove("pick");setPos([e.latlng.lat,e.latlng.lng]);dlg.showModal()});
+function mk(){P.forEach(p=>{if(p.m)p.m.remove();p.m=L.marker(p.ll,{icon:L.divIcon({className:"",html:'<span class="pin" style="background:'+S[p.s].c+'"></span>',iconSize:[22,22],iconAnchor:[11,11]}),title:p.adr}).on("click",()=>select(p.id))})}
+const live=()=>P.filter(p=>!p.del);
+const vis=()=>live().filter(p=>(!filter||p.s===filter)&&(!q||[p.adr,p.by,p.kunde,p.tlf,p.pnr,p.part].join(" ").toLowerCase().includes(q)));
+function render(){
+ const tabs=[["kort","Kort"],["aft","Aftaler"],["del","Slettede ("+P.filter(p=>p.del).length+")"]];if(cu().o)tabs.push(["adg","Adgang"]);
+ if(!tabs.some(t=>t[0]===view))view="kort";
+ $("#tabs").innerHTML=tabs.map(t=>'<button data-v="'+t[0]+'" aria-selected="'+(view===t[0])+'">'+t[1]+"</button>").join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+ ["kort","aft","del","adg"].forEach(v=>$("#v-"+v).hidden=v!==view);
+ $("#me").innerHTML=U.map(u=>"<option"+(u.n===me?" selected":"")+">"+esc(u.n)+"</option>").join("");
+ if(view==="kort")kort();else if(view==="aft")aft();else if(view==="del")del();else adg();
+}
+function kort(){
+ const L0=live(),btn=(k,l,c,n)=>'<button data-k="'+k+'" aria-pressed="'+(filter===(k==="alle"?null:k))+'">'+(c?'<span class="dot" style="background:'+c+'"></span>':"")+l+" ("+n+")</button>";
+ $("#filters").innerHTML=btn("alle","Alle",null,L0.length)+Object.keys(S).map(k=>btn(k,S[k].t,S[k].c,L0.filter(p=>p.s===k).length)).join("");
+ $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.k==="alle"?null:b.dataset.k;render()});
+ const v=vis();P.forEach(p=>v.includes(p)?p.m.addTo(map):p.m.remove());
+ $("#list").innerHTML=v.length?v.map(p=>'<div class="item'+(p.id===selected?" sel":"")+'" tabindex="0" role="button" data-i="'+p.id+'"><span class="dot" style="background:'+S[p.s].c+'"></span><span><b>'+esc(p.adr)+", "+esc(p.by)+"</b><small>"+esc(p.kunde)+" · "+S[p.s].t+"</small></span></div>").join(""):'<p class="page mute">Ingen projekter matcher.</p>';
+ $("#list").querySelectorAll(".item").forEach(e=>{e.onclick=()=>select(e.dataset.i);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(e.dataset.i)}}});
+ detail();setTimeout(()=>map.invalidateSize(),50)}
+function detail(){
+ const d=$("#detail"),p=live().find(x=>x.id===selected);
+ if(!p){d.innerHTML="";return}
+ const a=p.adr+", "+p.pnr+" "+p.by,e=can("e"),r=(k,v)=>v?"<dt>"+k+"</dt><dd>"+esc(v)+"</dd>":"";
+ const bl=Object.keys(BL).filter(k=>p.blik[k].on).map(k=>BL[k]+": "+(BF.map(([f,l])=>p.blik[k][f]?l.toLowerCase()+" "+p.blik[k][f]:"").filter(Boolean).join(", ")||"–")).join("\n");
+ const pap=p.lag+(p.special?" (specialpap/farver)":"")+(p.pap?" – "+p.pap:"");
+ d.innerHTML='<div class="detail"><h2>'+esc(p.adr)+", "+esc(p.by)+'</h2><dl><dt>Status</dt><dd><select id="st"'+(e?"":" disabled")+">"+Object.keys(S).map(k=>'<option value="'+k+'"'+(k===p.s?" selected":"")+">"+S[k].t+"</option>").join("")+"</select></dd>"+r("Kunde",p.kunde)+r("Telefon",p.tlf)+r("Partner",p.part)+r("Partner tlf.",p.partTlf)+r("Oprettet af",p.opret)+r("Udfører",p.ansv)+r("Areal",p.m2?p.m2+" m²":"")+r("Tagpap",pap)+r("Blik",bl)+r("Tilbud",kr(p.tilbud)+(p.tilbudDato?" ("+dd(p.tilbudDato)+")":""))+r("Fakturanr.",p.fakNr)+r("Aftale",p.aftDato?dd(p.aftDato)+" "+p.aftTid+" "+p.aftTekst:"")+'</dl>'+
+ '<div class="acts"><a class="btn" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+p.ll[0]+","+p.ll[1]+'" target="_blank" rel="noopener">Street View</a><button id="sf">Skråfoto</button><button id="kr">Krak</button></div>'+
+ '<h2>Noter</h2><ul class="n">'+(p.noter.length?p.noter.slice().reverse().map(n=>"<li><small>"+dt(n.t)+" · "+esc(n.by)+"</small><br>"+esc(n.x)+"</li>").join(""):'<li class="mute">Ingen noter endnu</li>')+'</ul><textarea id="nt" rows="2" placeholder="Skriv en note"'+(e?"":" disabled")+'></textarea><div class="acts"><button id="nb"'+(e?"":" disabled")+'>Gem note</button></div>'+
+ '<h2>Billeder</h2><div class="th">'+p.fotos.map((s,i)=>'<img src="'+s+'" data-i="'+i+'" alt="Foto '+(i+1)+'">').join("")+'</div><label class="btn" style="flex-direction:row;color:var(--ink)">Tilføj billede<input type="file" id="ph" accept="image/*" multiple hidden'+(e?"":" disabled")+'></label>'+
+ '<div class="acts"><button id="ed"'+(e?"":" disabled")+'>Rediger</button><button id="del"'+(can("d")?"":" disabled")+'>Slet projekt</button></div></div>';
+ $("#st").onchange=ev=>{p.s=ev.target.value;mk();sv();render()};
+ $("#sf").onclick=()=>site("https://skraafoto.com/",a);$("#kr").onclick=()=>site("https://krak.dk/",a);
+ $("#nb").onclick=()=>{const x=$("#nt").value.trim();if(!x)return;p.noter.push({t:Date.now(),by:me,x});sv();render()};
+ $("#ph").onchange=async ev=>{for(const f of ev.target.files){const s=await rs(f);if(s)p.fotos.push(s)}sv();render()};
+ d.querySelectorAll(".th img").forEach(i=>i.onclick=()=>{lbP=p;lbI=+i.dataset.i;$("#lbi").src=p.fotos[lbI];$("#lbd").disabled=!e;$("#lb").showModal()});
+ $("#ed").onclick=()=>openForm(p);
+ $("#del").onclick=function(){const b=this;
+  if(b.dataset.armed){p.del=Date.now();selected=null;sv();render();toast("Flyttet til Slettede projekter (slettes helt efter 7 dage)");return}
+  let n=3;b.disabled=true;b.textContent="Vent "+n+" sek …";
+  const t=setInterval(()=>{n--;if(n>0){b.textContent="Vent "+n+" sek …";return}clearInterval(t);b.disabled=false;b.dataset.armed=1;b.textContent="Tryk igen for at slette";b.classList.add("danger")},1000)}}
+function site(url,adr){try{navigator.clipboard.writeText(adr)}catch(e){}toast("Adressen er kopieret – indsæt den på siden");window.open(url,"_blank","noopener")}
+function rs(file){return new Promise(r=>{const i=new Image,u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL("image/jpeg",.6))};i.onerror=()=>r(null);i.src=u})}
+$("#lbc").onclick=()=>$("#lb").close();
+$("#lbd").onclick=()=>{if(confirm("Slet dette billede?")){lbP.fotos.splice(lbI,1);sv();$("#lb").close();render()}};
+function select(id){const p=live().find(x=>x.id===id);if(!p)return;selected=id;view="kort";if(filter&&p.s!==filter)filter=null;render();map.flyTo(p.ll,Math.max(map.getZoom(),11),{duration:.6})}
+function aft(){
+ const l=live().filter(p=>p.aftDato).sort((a,b)=>(a.aftDato+a.aftTid).localeCompare(b.aftDato+b.aftTid)),t=day(0);
+ $("#v-aft").innerHTML="<h2>Aftaler</h2>"+(l.length?'<table><tbody>'+l.map(p=>'<tr data-i="'+p.id+'" style="cursor:pointer"><td>'+dd(p.aftDato)+" "+esc(p.aftTid)+(p.aftDato<t?' <small style="color:var(--red)">overskredet</small>':"")+"</td><td><b>"+esc(p.aftTekst||"Aftale")+"</b><br><small>"+esc(p.adr)+", "+esc(p.by)+" · "+esc(p.kunde)+"</small></td></tr>").join("")+"</tbody></table>":'<p class="mute">Ingen aftaler. Tilføj dato og tid, når du opretter eller redigerer et projekt.</p>');
+ $("#v-aft").querySelectorAll("tr").forEach(r=>r.onclick=()=>select(r.dataset.i))}
+function del(){
+ const l=P.filter(p=>p.del).sort((a,b)=>b.del-a.del);
+ $("#v-del").innerHTML="<h2>Slettede projekter</h2><p class=\"mute\">Projekter slettes helt efter 7 dage.</p>"+(l.length?"<table><tbody>"+l.map(p=>"<tr><td><b>"+esc(p.adr)+", "+esc(p.by)+"</b><br><small>"+esc(p.kunde)+" · "+Math.max(0,7-Math.floor((Date.now()-p.del)/864e5))+' dage tilbage</small></td><td><button data-i="'+p.id+'"'+(can("e")?"":" disabled")+">Gendan</button></td></tr>").join("")+"</tbody></table>":'<p class="mute">Ingen slettede projekter.</p>');
+ $("#v-del").querySelectorAll("button").forEach(b=>b.onclick=()=>{P.find(p=>p.id===b.dataset.i).del=0;sv();render();toast("Projektet er gendannet")})}
+function adg(){
+ $("#v-adg").innerHTML="<h2>Adgang</h2><p class=\"mute\">Her giver ejeren de andre adgang. I prototypen er det kun en simulering (vælg bruger øverst til højre). Rigtig adgangskontrol kræver login og en database.</p><table><thead><tr><th>Bruger</th><th>Må redigere</th><th>Må slette</th></tr></thead><tbody>"+U.map((u,i)=>"<tr><td>"+esc(u.n)+(u.o?" (ejer)":"")+'</td><td><input type="checkbox" data-i="'+i+'" data-k="e"'+(u.o||u.e?" checked":"")+(u.o?" disabled":"")+'></td><td><input type="checkbox" data-i="'+i+'" data-k="d"'+(u.o||u.d?" checked":"")+(u.o?" disabled":"")+"></td></tr>").join("")+"</tbody></table>";
+ $("#v-adg").querySelectorAll("input").forEach(c=>c.onchange=()=>{U[c.dataset.i][c.dataset.k]=c.checked?1:0;sv()})}
+const f=$("#f"),fl=(n,l,t,x)=>'<label>'+l+'<input name="'+n+'" type="'+(t||"text")+'" '+(x||"")+"></label>";
+f.innerHTML='<h2 id="ft"></h2><fieldset><legend>1. Kunde</legend><div class="grid">'+fl("adr","Adresse","text","required")+fl("pnr","Postnr.","text",'required pattern="[0-9]{4}" inputmode="numeric"')+fl("by","By","text","required")+fl("kunde","Kundens navn","text","required")+fl("tlf","Kundens telefon","tel")+"</div></fieldset>"+
+'<fieldset><legend>2. Samarbejdspartner (hvis I laver det for fx en tømrer)</legend><div class="grid">'+fl("part","Navn")+fl("partTlf","Telefon","tel")+"</div></fieldset>"+
+'<fieldset><legend>3. Tagpap</legend><div class="grid"><label>Løsning<select name="lag"><option>1 lag</option><option>2 lag</option></select></label><label class="inl"><input type="checkbox" name="special">Specialpap / farver</label></div><label>Pap (fritekst)<textarea name="pap" rows="2"></textarea></label></fieldset>'+
+'<fieldset><legend>4. Blik</legend><div class="acts" id="bt">'+Object.keys(BL).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="false" class="tg">'+BL[k]+"</button>").join("")+"</div>"+Object.keys(BL).map(k=>'<div class="bs" id="bs_'+k+'" hidden><b>'+BL[k]+'</b><div class="grid">'+BF.map(([x,l])=>fl("b_"+k+"_"+x,l)).join("")+"</div></div>").join("")+"</fieldset>"+
+'<fieldset><legend>5. Opgave</legend><div class="grid">'+fl("m2","Areal (m²)","number",'min="0" step="any"')+fl("ansv","Udføres af")+fl("opret","Oprettet af")+'<label>Status<select name="s">'+Object.keys(S).map(k=>'<option value="'+k+'">'+S[k].t+"</option>").join("")+"</select></label></div></fieldset>"+
+'<fieldset><legend>6. Tilbud og faktura</legend><div class="grid">'+fl("tilbud","Tilbudsbeløb (kr.)","number",'min="0"')+fl("tilbudDato","Dato for tilbud","date")+fl("fakNr","Fakturanummer")+"</div></fieldset>"+
+'<fieldset><legend>7. Aftale</legend><div class="grid">'+fl("aftDato","Dato","date")+fl("aftTid","Tidspunkt","time")+fl("aftTekst","Hvad skal der ske?")+"</div></fieldset>"+
+'<div class="acts"><button type="button" id="geo">Find adressen på kortet</button><button type="button" id="pick">Vælg på kortet</button><span class="mute" id="pos"></span></div><div class="acts" style="justify-content:flex-end"><button type="button" id="cancel">Annuller</button><button class="primary">Gem projekt</button></div>';
+f.querySelectorAll(".tg").forEach(b=>b.onclick=()=>{const o=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",o);$("#bs_"+b.dataset.k).hidden=!o});
+function setPos(ll){newLL=ll;$("#pos").textContent=ll?"Position er sat":"Position er ikke sat";if(tmp)tmp.remove();tmp=ll?L.circleMarker(ll,{radius:9}).addTo(map):null}
+function openForm(p){
+ if(!can("e")){toast("Du har ikke adgang til at oprette eller redigere");return}
+ f.reset();editId=p?p.id:null;$("#ft").textContent=p?"Rediger projekt":"Nyt projekt";
+ Object.keys(BL).forEach(k=>{const on=p&&p.blik[k].on;f.querySelector('.tg[data-k="'+k+'"]').setAttribute("aria-pressed",!!on);$("#bs_"+k).hidden=!on});
+ if(p){[...f.elements].forEach(el=>{if(!el.name)return;const m=el.name.match(/^b_(\w+)_(\w+)$/);if(m)el.value=p.blik[m[1]][m[2]]||"";else if(el.type==="checkbox")el.checked=!!p[el.name];else if(p[el.name]!=null)el.value=p[el.name]})}else f.opret.value=me;
+ setPos(p?p.ll:null);$("#dlg").showModal()}
+$("#new").onclick=()=>openForm(null);
+$("#cancel").onclick=()=>{setPos(null);$("#dlg").close()};
+$("#geo").onclick=async()=>{
+ const qq=[f.adr.value,f.pnr.value,f.by.value].join(" ").trim();
+ if(!f.adr.value||!f.by.value){$("#pos").textContent="Skriv adresse og by først";return}
+ $("#pos").textContent="Søger …";
+ try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=dk&q="+encodeURIComponent(qq));const j=await r.json();
+ if(j[0])setPos([+j[0].lat,+j[0].lon]);else{setPos(null);$("#pos").textContent="Adressen blev ikke fundet. Prøv igen, eller vælg på kortet."}}
+ catch(e){setPos(null);$("#pos").textContent="Opslag mislykkedes. Vælg på kortet i stedet."}};
+$("#pick").onclick=()=>{picking=true;$("#dlg").close();view="kort";render();$("#map").classList.add("pick");toast("Klik på kortet, hvor projektet ligger")};
+map.on("click",e=>{if(!picking)return;picking=false;$("#map").classList.remove("pick");setPos([e.latlng.lat,e.latlng.lng]);$("#dlg").showModal()});
 f.onsubmit=e=>{
-e.preventDefault();
-if(!newLL){pos.textContent="Find adressen på kortet først";return}
-const d=new FormData(f),b=d.getAll("blik");
-const opg=d.get("lag")+" tagpap"+(b.length?", "+b.join(", ").toLowerCase()+" i "+d.get("mat").toLowerCase()+(d.get("str")?" ("+d.get("str")+")":""):"");
-P.push({adr:d.get("adr"),pnr:d.get("pnr"),by:d.get("by"),kunde:d.get("kunde"),tlf:d.get("tlf"),part:d.get("part"),partTlf:d.get("partTlf"),opret:d.get("opret"),ansv:d.get("udf"),opg:opg,m2:+d.get("m2")||0,s:d.get("s"),ll:newLL});
-if(tmp)tmp.remove();
-mk();save();dlg.close();filter=null;select(P.length-1);toast("Projektet er gemt")};
-document.getElementById("reset").onclick=e=>{e.preventDefault();if(confirm("Nulstil til eksempeldata? Dine egne projekter slettes.")){P=JSON.parse(JSON.stringify(SAMPLE));selected=null;filter=null;mk();save();refresh()}};
-mk();refresh();
+ e.preventDefault();
+ if(!newLL){$("#pos").textContent="Find adressen på kortet først";return}
+ const d=new FormData(f),g=n=>d.get(n)||"",blik={};
+ Object.keys(BL).forEach(k=>{blik[k]={on:f.querySelector('.tg[data-k="'+k+'"]').getAttribute("aria-pressed")==="true"};BF.forEach(([x])=>blik[k][x]=g("b_"+k+"_"+x))});
+ const o={adr:g("adr"),pnr:g("pnr"),by:g("by"),kunde:g("kunde"),tlf:g("tlf"),part:g("part"),partTlf:g("partTlf"),opret:g("opret"),ansv:g("ansv"),m2:+g("m2")||0,s:g("s"),ll:newLL,lag:g("lag"),special:d.get("special")?1:0,pap:g("pap"),blik,tilbud:g("tilbud"),tilbudDato:g("tilbudDato"),fakNr:g("fakNr"),aftDato:g("aftDato"),aftTid:g("aftTid"),aftTekst:g("aftTekst")};
+ let id=editId;
+ if(id)Object.assign(P.find(p=>p.id===id),o);else{id="p"+Date.now();P.push(Object.assign({id,noter:[],fotos:[],del:0},o))}
+ setPos(null);mk();sv();$("#dlg").close();filter=null;select(id);toast("Projektet er gemt")};
+$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$("#me").onchange=e=>{me=e.target.value;sv();render()};
+$("#reset").onclick=e=>{e.preventDefault();if(confirm("Nulstil til eksempeldata? Dine egne projekter slettes.")){P=SAMPLE();U=U0();me="Ejer";selected=null;filter=null;mk();sv();render()}};
+mk();sv();render();
 </script>
 </body>
 </html>
