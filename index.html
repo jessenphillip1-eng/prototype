@@ -123,6 +123,13 @@ main.wide{grid-template-columns:2fr 1fr}main.nol{grid-template-columns:1fr}main.
 .plus{display:inline-flex;width:58px;height:58px;border-radius:50%;background:rgba(22,123,253,.12);align-items:center;justify-content:center}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.pgrid .card{margin:0}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}.kv span:last-child{text-align:right}
+.spk{pointer-events:none}.st>div:not(.spk){position:relative;z-index:1}
+ul.n li{white-space:pre-line}
+#pbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:1100;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);padding:8px 12px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
+.xh{display:block;position:relative;width:30px;height:30px;border:3px solid #d33b3b;border-radius:50%;background:rgba(255,255,255,.35)}
+.xh:before,.xh:after{content:"";position:absolute;background:#d33b3b}
+.xh:before{left:50%;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px}
+.xh:after{top:50%;left:-8px;right:-8px;height:3px;margin-top:-1.5px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:860px){
@@ -161,7 +168,7 @@ button,.btn{min-height:42px}
 <header><div><h1>Lillebælt Tagservice – projektoversigt</h1><p>Prototype. Brug kun fiktive data. Gemmes kun i denne browser.</p></div>
 <div class="acts" style="margin:0"><label class="inl"><span class="lg">Du er: </span><select id="me" style="width:auto"></select></label><button id="ai0"><span class="lg">Opret med tale eller billede</span><span class="sm">🎤 Tale/billede</span></button><button class="primary" id="new">+ Nyt<span class="lg"> projekt</span></button></div></header>
 <section id="v-kort"><div class="bar"><div class="chips" id="filters"></div><input id="q" type="search" placeholder="Søg på kunde, adresse, by eller telefon"><button id="tl">Skjul liste</button></div>
-<main><aside><div id="detail"></div><div class="ph" id="pc"></div><div id="list"></div><p class="page mute"><a href="#" id="reset">Nulstil til eksempeldata</a></p></aside><div id="mapw"><div id="map" role="application" aria-label="Kort"></div><div id="legend"></div><button id="loc">Find mig</button></div></main></section>
+<main><aside><div id="detail"></div><div class="ph" id="pc"></div><div id="list"></div><p class="page mute"><a href="#" id="reset">Nulstil til eksempeldata</a></p></aside><div id="mapw"><div id="map" role="application" aria-label="Kort"></div><div id="legend"></div><button id="loc">Find mig</button><div id="pbar" hidden><span id="pt"></span><button id="pok" class="primary" disabled>Godkend</button><button id="pno">Annuller</button></div></div></main></section>
 <section id="v-bri" class="page" hidden></section>
 <section id="v-ov" class="page" hidden></section>
 <section id="v-aft" class="page" hidden></section>
@@ -174,7 +181,7 @@ button,.btn{min-height:42px}
 <dialog id="ai"><h2>Opret projekt med tale eller billede</h2><p class="mute">Indtal, tag et billede af et stykke papir, eller skriv teksten selv. Tjek teksten, og tryk på "Opret projekt". Bagefter kan du rette alt i formularen.</p>
 <div class="acts"><button id="mic">Indtal</button><label class="btn" style="color:var(--ink);flex-direction:row">Billede af papir<input type="file" id="img" accept="image/*" hidden></label></div>
 <textarea id="tx" rows="6" placeholder="Fx: Nyt projekt hos Hansen, Eksempelvej 12, 7100 Vejle, telefon 12 34 56 78. 140 kvadratmeter, to lag, fodblik i zink."></textarea>
-<p class="mute" id="ast"></p><div class="acts" style="justify-content:flex-end"><button id="ax">Annuller</button><button class="primary" id="ago">Opret projekt</button></div></dialog>
+<p class="mute" id="aih"></p><p class="mute" id="ast"></p><div class="acts" style="justify-content:flex-end"><button id="ax">Annuller</button><button class="primary" id="ago">Opret projekt</button></div></dialog>
 <dialog id="lb"><img id="lbi" alt="" style="max-width:100%"><div class="acts"><button id="lbc">Luk</button><button id="lbd">Slet foto</button></div></dialog>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -402,8 +409,12 @@ $("#geo").onclick=async()=>{
  try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=dk&q="+encodeURIComponent(qq));const j=await r.json();
  if(j[0])setPos([+j[0].lat,+j[0].lon]);else{setPos(null);$("#pos").textContent="Adressen blev ikke fundet. Prøv igen, eller vælg på kortet."}}
  catch(e){setPos(null);$("#pos").textContent="Opslag mislykkedes. Vælg på kortet i stedet."}};
-$("#pick").onclick=()=>{picking=true;$("#dlg").close();view="kort";render();$("#map").classList.add("pick");toast("Klik på kortet, hvor projektet ligger")};
-map.on("click",e=>{if(!picking)return;picking=false;$("#map").classList.remove("pick");setPos([e.latlng.lat,e.latlng.lng]);$("#dlg").showModal()});
+const xhIcon=L.divIcon({className:"",html:'<span class="xh"></span>',iconSize:[30,30],iconAnchor:[15,15]});
+function pickEnd(){picking=false;$("#map").classList.remove("pick");$("#pbar").hidden=true;if(pickM){pickM.remove();pickM=null}}
+$("#pick").onclick=()=>{picking=true;$("#dlg").close();view="kort";render();$("#map").classList.add("pick");$("#pok").disabled=true;$("#pt").textContent="Zoom ind, og tryk på huset på kortet";$("#pbar").hidden=false;if(newLL)map.setView(newLL,17)};
+map.on("click",e=>{if(!picking)return;if(pickM)pickM.setLatLng(e.latlng);else pickM=L.marker(e.latlng,{icon:xhIcon,draggable:true}).addTo(map);$("#pok").disabled=false;$("#pt").textContent="Træk i krydset for at justere, og tryk på Godkend"});
+$("#pno").onclick=()=>{pickEnd();$("#dlg").showModal()};
+$("#pok").onclick=async()=>{const ll=pickM.getLatLng(),a=[ll.lat,ll.lng];pickEnd();setPos(a);$("#dlg").showModal();$("#pos").textContent="Position er sat – henter adressen …";const r=await rgeo(a);$("#pos").textContent="Position er sat";if(r&&(r.adr||r.by)){if(!f.adr.value)f.adr.value=r.adr;if(!f.pnr.value)f.pnr.value=r.pnr;if(!f.by.value)f.by.value=r.by;toast("Adressen er udfyldt ud fra kortet – ret den, hvis den ikke passer")}};
 f.onsubmit=e=>{
  e.preventDefault();
  if(!newLL){$("#pos").textContent="Find adressen på kortet først";return}
@@ -413,9 +424,26 @@ f.onsubmit=e=>{
  const old=editId&&P.find(p=>p.id===editId);if(!own()){o.tilbud=old?old.tilbud:"";o.fakNr=old?old.fakNr:""}o.aftDone=old&&old.aftDato===o.aftDato&&old.aftTid===o.aftTid?old.aftDone:0;let id=editId;
  if(id)Object.assign(P.find(p=>p.id===id),o);else{id="p"+Date.now();P.push(Object.assign({id,cr:Date.now(),op:0,noter:pNote?[{t:Date.now(),by:me,x:pNote}]:[],fotos:pPhoto?[pPhoto]:[],del:0},o));pNote="";pPhoto=null}
  setPos(null);mk();sv();$("#dlg").close();filter=null;lg(editId?"Projekt opdateret":"Projekt oprettet",id);if(view==="proj")render();else select(id);toast("Projektet er gemt")};
+let aiJ=null,aiT="",pickM=null;
+const AIC=()=>{try{const c=JSON.parse(localStorage.getItem("tp_ai")||"null");return c&&c.url&&c.code?c:null}catch(e){return null}};
+async function aiCall(body){const c=AIC(),r=await fetch(c.url,{method:"POST",headers:{"Content-Type":"application/json","X-Access-Code":c.code},body:JSON.stringify(body)}),j=await r.json().catch(()=>({error:"Ugyldigt svar"}));if(!r.ok||j.error)throw new Error(j.error||"fejl "+r.status);return j}
+function aiDraft(j){
+ const d=mkS("","","","","","","","tilbud",null,{id:null,opret:me}),s=v=>v==null?"":String(v);
+ ["adr","pnr","by","kunde","tlf","part","partTlf","pap"].forEach(k=>d[k]=s(j[k]));
+ if(+j.m2)d.m2=+j.m2;if(j.lag==="1 lag"||j.lag==="2 lag")d.lag=j.lag;d.special=j.special?1:0;
+ if(["tilbud","aktiv","hold"].includes(j.s))d.s=j.s;
+ Object.keys(BL).forEach(k=>{const b=(j.blik||{})[k];if(b&&b.on)d.blik[k]={on:1,tyk:s(b.tyk),mat:s(b.mat),far:s(b.far),str:s(b.str)}});
+ if(/^\d{4}-\d{2}-\d{2}$/.test(s(j.aftDato))){d.aftDato=j.aftDato;d.aftTid=s(j.aftTid);d.aftTekst=s(j.aftTekst)}
+ return d}
+async function rgeo(ll){try{const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat="+ll[0]+"&lon="+ll[1]),j=await r.json(),a=j.address||{};return{adr:[a.road,a.house_number].filter(Boolean).join(" "),pnr:a.postcode||"",by:a.city||a.town||a.village||a.suburb||a.municipality||""}}catch(e){return null}}
+function AICARD(){const c=AIC()||{};return'<div class="card"><h3>AI-læsning af billeder og tale</h3><p class="mute">Gør, at appen kan læse håndskrift og forstå indtalt tekst. Kræver en lille AI-tjeneste, som du selv opretter. Oplysningerne gemmes kun i denne browser.</p><div class="fl"><input id="aiu" placeholder="Adresse til AI-tjenesten (starter med https://)" value="'+esc(c.url||"")+'"><input id="aic" type="password" placeholder="Adgangskode" value="'+esc(c.code||"")+'"></div><div class="acts" style="margin:0"><button id="ais">Gem</button><button id="ait">Gem og test</button><button id="aix">Fjern</button></div><p class="mute" id="aim"></p></div>'}
+function aiWire(){
+ $("#ais").onclick=()=>{const url=$("#aiu").value.trim(),code=$("#aic").value;if(!/^https:\/\//.test(url)||!code){$("#aim").textContent="Skriv både adresse (starter med https://) og adgangskode.";return false}try{localStorage.setItem("tp_ai",JSON.stringify({url,code}));$("#aim").textContent="Gemt i denne browser.";return true}catch(e){$("#aim").textContent="Kunne ikke gemme.";return false}};
+ $("#aix").onclick=()=>{try{localStorage.removeItem("tp_ai")}catch(e){}$("#aiu").value="";$("#aic").value="";$("#aim").textContent="Fjernet."};
+ $("#ait").onclick=async()=>{if(!$("#ais").onclick())return;$("#aim").textContent="Tester …";try{const j=await aiCall({text:"Hansen, Eksempelvej 12, 7100 Vejle, 140 kvadratmeter, to lag"});$("#aim").textContent="Det virker. AI fandt: "+(j.adr||"–")+", "+(j.pnr||"")+" "+(j.by||"")+", kunde "+(j.kunde||"–")}catch(e){$("#aim").textContent="Det virkede ikke: "+e.message}}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,pPhoto=null,pNote="";
 $("#ai0").onclick=()=>{if(!can("e")){toast("Du har ikke adgang til at oprette");return}
- pNote="";pPhoto=null;$("#tx").value="";$("#ast").textContent=SR?"":"Din browser kan ikke optage tale. Brug billede, eller skriv teksten (på telefon kan du bruge tastaturets mikrofon).";$("#mic").textContent="Indtal";$("#ai").showModal()};
+ pNote="";pPhoto=null;aiJ=null;$("#aih").textContent=AIC()?"AI-læsning er slået til.":"Tip: Slå AI-læsning til under Indstillinger, så kan appen læse håndskrift.";$("#tx").value="";$("#ast").textContent=SR?"":"Din browser kan ikke optage tale. Brug billede, eller skriv teksten (på telefon kan du bruge tastaturets mikrofon).";$("#mic").textContent="Indtal";$("#ai").showModal()};
 $("#ax").onclick=()=>{if(rec)rec.stop();$("#ai").close()};
 $("#mic").onclick=()=>{
  if(!SR){toast("Browseren understøtter ikke indtaling");return}
@@ -428,13 +456,17 @@ $("#mic").onclick=()=>{
  rec.start();$("#mic").textContent="Stop indtaling";$("#ast").textContent="Lytter …"};
 $("#img").onchange=async e=>{
  const fi=e.target.files[0];if(!fi)return;
- $("#ast").textContent="Henter tekstgenkendelse …";pPhoto=await rs(fi);
+ pPhoto=await rs(fi);e.target.value="";
+ if(AIC()){
+  $("#ast").textContent="AI læser billedet …";
+  try{const j=await aiCall({image:pPhoto});aiJ=j;$("#tx").value=j.transcription||"";aiT=$("#tx").value.trim();$("#ast").textContent="Færdig. Tjek teksten, og tryk så på Opret projekt."+(j.usikkert?" Usikkert aflæst: "+j.usikkert:"");return}
+  catch(err){$("#ast").textContent="AI kunne ikke læse billedet ("+err.message+"). Prøver almindelig tekstlæsning …"}
+ }else $("#ast").textContent="Henter tekstgenkendelse …";
  try{
   if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});
   const r=await Tesseract.recognize(fi,"dan",{logger:m=>{if(m.status==="recognizing text")$("#ast").textContent="Læser billedet … "+Math.round(m.progress*100)+"%"}});
-  $("#tx").value=($("#tx").value+" "+r.data.text).trim();$("#ast").textContent="Færdig. Tjek teksten, især tal og navne, og ret den, hvis noget er forkert."
- }catch(err){$("#ast").textContent="Kunne ikke læse billedet. Prøv et tydeligere billede, eller skriv teksten."}
- e.target.value=""};
+  $("#tx").value=($("#tx").value+" "+r.data.text).trim();$("#ast").textContent="Færdig. Den almindelige tekstlæsning kan ikke læse håndskrift. Tjek teksten, og ret den, hvis noget er forkert."
+ }catch(err){$("#ast").textContent="Kunne ikke læse billedet. Prøv et tydeligere billede, eller skriv teksten."}};
 function parse(t){
  const x=t.replace(/\s+/g," "),d=mkS("","","","","","","","tilbud",null,{id:null,opret:me});let m;
  if(m=x.match(/\b([1-9]\d{3})\s+([A-ZÆØÅ][A-Za-zæøåÆØÅ-]+)/)){d.pnr=m[1];d.by=m[2]}
@@ -450,8 +482,19 @@ function parse(t){
  [["fod",/fodblik/i],["vind",/vindskede/i],["kap",/kapsel|kapsler/i],["ind",/indskud/i]].forEach(([k,re])=>{if(re.test(x))d.blik[k]={on:1,tyk:"",mat,far:"",str:""}});
  d.s=/godkendt|aktiv/i.test(x)?"aktiv":/på hold|pause/i.test(x)?"hold":"tilbud";
  return d}
-$("#ago").onclick=()=>{const t=$("#tx").value.trim();if(!t){$("#ast").textContent="Der er ingen tekst endnu.";return}
- if(rec)rec.stop();pNote="Oprettet ud fra tekst: "+t;$("#ai").close();openForm(parse(t));
+$("#ago").onclick=async()=>{
+ const t=$("#tx").value.trim(),b=$("#ago");
+ if(!t&&!aiJ){$("#ast").textContent="Der er ingen tekst endnu.";return}
+ if(rec)rec.stop();
+ let d=null,note="Oprettet ud fra tekst: "+t;
+ if(AIC()){
+  b.disabled=true;$("#ast").textContent="AI tolker …";
+  try{const j=(aiJ&&t===aiT)?aiJ:await aiCall({text:t});d=aiDraft(j);note="Oprettet ud fra "+(pPhoto?"billede":"tekst")+": "+(j.transcription||t)+(j.note?"\nIkke placeret: "+j.note:"")+(j.usikkert?"\nUsikkert aflæst: "+j.usikkert:"")}
+  catch(err){toast("AI kunne ikke svare ("+err.message+"). Bruger den simple tolkning.")}
+  b.disabled=false;
+ }
+ if(!d)d=parse(t);
+ pNote=note;aiJ=null;$("#ai").close();openForm(d);
  if(f.adr.value&&f.by.value)$("#geo").click()};
 function utm(la,lo){const a=6378137,f=1/298.257222101,k0=.9996,e2=f*(2-f),e=Math.sqrt(e2),n=f/(2-f),A=a/(1+n)*(1+n*n/4+n**4/64),al=[n/2-2*n*n/3+5*n**3/16,13*n*n/48-3*n**3/5,61*n**3/240],ph=la*Math.PI/180,l=(lo-9)*Math.PI/180,t=Math.sinh(Math.atanh(Math.sin(ph))-e*Math.atanh(e*Math.sin(ph))),xi=Math.atan2(t,Math.cos(l)),eta=Math.atanh(Math.sin(l)/Math.sqrt(1+t*t));let E=eta,N=xi;al.forEach((c,i)=>{const j=2*(i+1);E+=c*Math.cos(j*xi)*Math.sinh(j*eta);N+=c*Math.sin(j*xi)*Math.cosh(j*eta)});return[Math.round(500000+k0*A*E),Math.round(k0*A*N)]}
 function SM(p){const[e,n]=utm(p.ll[0],p.ll[1]);return[["north","nord"],["east","øst"],["south","syd"],["west","vest"]].map(([o,l])=>'<a class="btn" target="_blank" rel="noopener" href="https://skraafoto.dataforsyningen.dk/?orientation='+o+'&amp;center='+e+'%2C'+n+'">Kig mod '+l+"</a>").join("")}
@@ -467,10 +510,10 @@ function sett(){
  $("#v-set").innerHTML=hd("Indstillinger","Tilpas systemet efter dine behov.")+
  '<div class="card row"><div><h3>Tema</h3><p class="mute" style="margin:0">Vælg mellem lyst eller mørkt tema.</p></div><div class="acts" style="margin:0"><button data-t="light" aria-pressed="'+!dk+'">Lyst</button><button data-t="dark" aria-pressed="'+dk+'">Mørkt</button></div></div>'+
  (own()?'<div id="v-adg"></div>':'<div class="card"><h3>Medarbejder login og adgang</h3><p class="mute" style="margin:0">Kun ejeren kan administrere adgang.</p></div>')+
- '<div class="card"><h3>Login historik</h3><p class="mute" style="margin:0">Kommer, når siden får rigtigt login og en server.</p></div>'+
+ (own()?AICARD():"")+'<div class="card"><h3>Login historik</h3><p class="mute" style="margin:0">Kommer, når siden får rigtigt login og en server.</p></div>'+
  '<div class="card"><h3>Email notifikationer</h3><p class="mute" style="margin:0">Kommer, når siden får en server, der kan sende mails.</p></div>';
  document.querySelectorAll("#v-set [data-t]").forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);sett()});
- if(own())adg()}
+ if(own()){adg();aiWire()}}
 const WX={0:["☀️","Klart"],1:["🌤","Mest klart"],2:["⛅","Delvist skyet"],3:["☁️","Overskyet"],45:["🌫","Tåge"],48:["🌫","Rimtåge"],51:["🌦","Støvregn"],53:["🌦","Støvregn"],55:["🌧","Kraftig støvregn"],56:["🌧","Isslud"],57:["🌧","Isslud"],61:["🌧","Regn"],63:["🌧","Regn"],65:["🌧","Kraftig regn"],66:["🌧","Isslud"],67:["🌧","Isslud"],71:["🌨","Sne"],73:["🌨","Sne"],75:["❄️","Kraftig sne"],77:["🌨","Snekorn"],80:["🌦","Byger"],81:["🌧","Byger"],82:["⛈","Kraftige byger"],85:["🌨","Snebyger"],86:["🌨","Kraftige snebyger"],95:["⛈","Torden"],96:["⛈","Torden og hagl"],99:["⛈","Torden og hagl"]};
 const wx=c=>WX[c]||["🌡","–"];
 async function wget(name,lat,lon){
