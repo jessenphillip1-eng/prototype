@@ -50,7 +50,7 @@ aside{overflow:auto;border:1px solid var(--line);border-radius:12px;background:v
 .item b{display:block}small,.mute{color:var(--mute)}
 .item .dot{margin-top:5px}
 .page{padding:20px;max-width:900px}
-#v-bri,#v-ov,#v-aft,#v-del,#v-set,#v-vejr{max-width:none}
+#v-bri,#v-ov,#v-proj,#v-aft,#v-del,#v-set,#v-vejr{max-width:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
 .detail{padding:14px 16px;border-bottom:2px solid var(--line)}
@@ -94,6 +94,35 @@ main.wide{grid-template-columns:2fr 1fr}main.nol{grid-template-columns:1fr}main.
 .tbl{overflow-x:auto}.row{flex-wrap:wrap}
 .hr{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.hr>div{flex:0 0 78px;text-align:center;padding:8px 4px;border:1px solid var(--line);border-radius:10px;font-size:13px}
 .sm{display:none}
+.stats{gap:16px}
+.st{position:relative;overflow:hidden;min-height:118px;align-items:flex-start;padding:18px}
+.st>div:not(.spk){z-index:1}.st .ic{margin-top:2px}.lb{font-weight:600;font-size:15px}.big{font-size:36px;font-weight:700;line-height:1.15}
+.st small{font-size:13px}.st a{font-size:13px;color:var(--blue);text-decoration:none;font-weight:500}
+.spk{position:absolute;right:10px;bottom:8px;width:46%;height:64%}
+.fl2{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.sbox{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;height:46px;color:var(--mute)}
+.sbox input{border:0;background:none;height:100%;padding:0;outline:0}
+.dd,.dg{height:46px;border-radius:10px;border:1px solid var(--line);background-color:var(--panel);font-weight:500;padding:0 16px;width:auto}
+.dd{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235d6b82' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.dg[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{width:40px;height:36px;padding:0;border:0;border-radius:8px;background:none;display:flex;align-items:center;justify-content:center}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pg{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.pc{box-shadow:0 1px 3px rgba(20,33,61,.08)}
+.ci{height:133px}
+.pill2{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.95);padding:5px 12px 5px 9px;border-radius:999px;font-weight:600;font-size:13px}
+.pill2 .dot{width:10px;height:10px}
+.mnb{position:absolute;right:10px;top:10px;width:34px;height:30px;padding:0;border-radius:8px;background:rgba(255,255,255,.95);color:#14213d;display:flex;align-items:center;justify-content:center}
+.mn{position:absolute;right:10px;top:46px;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;min-width:150px;padding:4px}
+.mn button{border:0;text-align:left;background:none}.mn button:hover{background:var(--bg)}
+.pb b{font-size:17px}.pm{flex-direction:row;flex-wrap:wrap;gap:6px 18px;margin-top:4px}.pm span{display:inline-flex;align-items:center;gap:6px}.pm b{font-weight:600;color:var(--ink)}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.pr{display:flex;align-items:center;gap:10px;flex:1}.bar2{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--green);border-radius:99px}
+.sd{padding:6px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.plus{display:inline-flex;width:58px;height:58px;border-radius:50%;background:rgba(22,123,253,.12);align-items:center;justify-content:center}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.pgrid .card{margin:0}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}.kv span:last-child{text-align:right}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (max-width:860px){
@@ -121,6 +150,7 @@ button,.btn{min-height:42px}
 .pg{grid-template-columns:1fr 1fr}.pg.list .ci{width:100px}
 .fl input,.fl select{min-width:100%}
 #toast{bottom:84px}
+.fl2{flex-wrap:wrap}.sbox{flex:1 1 100%}.dd,.dg{flex:1 1 40%}.pgrid,.pg{grid-template-columns:1fr}.st{min-height:0}
 }
 </style>
 </head>
@@ -138,6 +168,7 @@ button,.btn{min-height:42px}
 <section id="v-del" class="page" hidden></section>
 <section id="v-set" class="page" hidden></section>
 <section id="v-vejr" class="page" hidden></section>
+<section id="v-proj" class="page" hidden></section>
 </div></div>
 <dialog id="dlg"><form id="f"></form></dialog>
 <dialog id="ai"><h2>Opret projekt med tale eller billede</h2><p class="mute">Indtal, tag et billede af et stykke papir, eller skriv teksten selv. Tjek teksten, og tryk på "Opret projekt". Bagefter kan du rette alt i formularen.</p>
@@ -158,7 +189,7 @@ const B0=()=>({fod:{on:0},vind:{on:0},kap:{on:0},ind:{on:0}});
 const mkS=(adr,pnr,by,kunde,tlf,ansv,m2,s,ll,x)=>Object.assign({id:"s"+pnr,adr,pnr,by,kunde,tlf,part:"",partTlf:"",opret:"Ejer",ansv,m2,s,ll,lag:"2 lag",special:0,pap:"",blik:B0(),tilbud:"",tilbudDato:"",fakNr:"",aftDato:"",aftTid:"",aftTekst:"",aftDone:0,tilbudFrist:"",cr:Date.now()-(+pnr%17)*864e5,op:0,noter:[],fotos:[],del:0},x||{});
 function SAMPLE(){const b=B0();b.fod={on:1,tyk:"0,7 mm",mat:"Zink",far:"",str:"25 cm"};b.vind={on:1,tyk:"0,7 mm",mat:"Zink",far:"Sort",str:"15 cm"};
 return[
-mkS("Eksempelvej 12","7100","Vejle","Eksempel Hansen","12 34 56 78","Medarbejder 1",140,"aktiv",[55.709,9.536],{pap:"Standard 2 lag",blik:b,aftDato:day(2),aftTid:"08:00",aftTekst:"Start på opgaven",noter:[{t:Date.now()-864e5,by:"Ejer",x:"Kunden vil gerne have, at vi starter tidligt."}]}),
+mkS("Eksempelvej 12","7100","Vejle","Eksempel Hansen","12 34 56 78","Medarbejder 1",140,"aktiv",[55.709,9.536],{pap:"Standard 2 lag",prog:70,blik:b,aftDato:day(2),aftTid:"08:00",aftTekst:"Start på opgaven",noter:[{t:Date.now()-864e5,by:"Ejer",x:"Kunden vil gerne have, at vi starter tidligt."}]}),
 mkS("Prøvegade 3","6000","Kolding","Prøve Jensen","23 45 67 89","Medarbejder 2",85,"tilbud",[55.490,9.472],{lag:"1 lag",tilbud:"48500",tilbudDato:day(-3),tilbudFrist:day(1),aftDato:day(5),aftTid:"10:30",aftTekst:"Opmåling hos kunden"}),
 mkS("Testvej 7","7000","Fredericia","Test A/S","34 56 78 90","Medarbejder 1",320,"aktiv",[55.566,9.752],{part:"Eksempel Tømrer ApS",partTlf:"45 12 12 12",special:1,pap:"Grå specialpap",aftDato:day(0),aftTid:"13:00",aftTekst:"Levering af pap"}),
 mkS("Demostræde 21","5000","Odense","Demo Nielsen","45 67 89 01","Medarbejder 2",210,"hold",[55.396,10.388],{aftDato:day(-2),aftTid:"09:00",aftTekst:"Besigtigelse",noter:[{t:Date.now()-2*864e5,by:"Medarbejder 2",x:"På pause, venter på levering af blik."}]}),
@@ -185,12 +216,12 @@ const live=()=>P.filter(p=>!p.del);
 const vis=()=>live().filter(p=>(!filter||p.s===filter)&&(!q||[p.adr,p.by,p.kunde,p.tlf,p.pnr,p.part].join(" ").toLowerCase().includes(q)));
 function render(){
  const IC={kort:"📍",bri:"📊",ov:"▦",aft:"📅",vejr:"⛅",del:"🗑"},tabs=[["kort","Kort"],["bri","Briefing"],["ov","Oversigt"],["aft","Aftaler"],["vejr","Vejr"],["del","Slettede ("+P.filter(p=>p.del).length+")"]];
- if(!tabs.some(t=>t[0]===view)&&view!=="set")view="kort";
- $("#tabs").innerHTML=tabs.map(t=>'<button data-v="'+t[0]+'" aria-selected="'+(view===t[0])+'"><span>'+IC[t[0]]+"</span>"+t[1]+"</button>").join("");
+ if(!tabs.some(t=>t[0]===view)&&view!=="set"&&view!=="proj")view="kort";
+ $("#tabs").innerHTML=tabs.map(t=>'<button data-v="'+t[0]+'" aria-selected="'+(view===t[0]||(view==="proj"&&t[0]==="ov"))+'"><span>'+IC[t[0]]+"</span>"+t[1]+"</button>").join("");
  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
- ["bri","kort","ov","aft","del","set","vejr"].forEach(v=>$("#v-"+v).hidden=v!==view);$("#bset").setAttribute("aria-selected",view==="set");
+ ["bri","kort","ov","aft","del","set","vejr","proj"].forEach(v=>$("#v-"+v).hidden=v!==view);$("#bset").setAttribute("aria-selected",view==="set");
  $("#me").innerHTML=U.filter(u=>u.act!==0).map(u=>"<option"+(u.n===me?" selected":"")+">"+esc(u.n)+"</option>").join("");
- ({bri,kort,ov,aft,del,set:sett,vejr})[view]();
+ ({bri,kort,ov,aft,del,set:sett,vejr,proj})[view]();
 }
 function kort(){
  $("main").className=(wide&&selected?"wide ":"")+(nolist&&!selected?"nol":"");$("#tl").textContent=nolist?"Vis liste":"Skjul liste";$("#list").hidden=nolist;$("#pc").hidden=nolist;
@@ -231,7 +262,7 @@ function select(id){const p=live().find(x=>x.id===id);if(!p)return;selected=id;p
 const go=r=>r.querySelectorAll("[data-i]").forEach(e=>{e.onclick=()=>select(e.dataset.i);e.onkeydown=ev=>{if(ev.key==="Enter")select(e.dataset.i)}});
 const GKEY=""; // Valgfri Google Maps-nøgle: udfyldes, så vises Street View-billeder på projektkortene
 const OS={dato:["Dato (nyeste først)",(a,b)=>(b.cr||0)-(a.cr||0)],op:["Senest åbnet",(a,b)=>(b.op||0)-(a.op||0)],kunde:["A–Å (kunde)",(a,b)=>a.kunde.localeCompare(b.kunde,"da")],adr:["A–Å (adresse)",(a,b)=>a.adr.localeCompare(b.adr,"da")]};
-let A=ld("tp_a",[]),oq="",os="",om="",op="",ovMode="grid",ovGrp=1,dq="",dp="",aq="",ar="",as_="";
+let A=ld("tp_a",[]),oq="",os="",om="",op="",ovMode="grid",ovGrp=0,curP=null,dq="",dp="",aq="",ar="",as_="";
 function lg(x,pid){A.unshift({t:Date.now(),by:me,x,pid});A=A.slice(0,40);try{localStorage.setItem("tp_a",JSON.stringify(A))}catch(e){}}
 const rel=t=>{const d=new Date(t),n=new Date(),s=x=>x.toDateString();return(s(d)===s(n)?"i dag":s(d)===s(new Date(Date.now()-864e5))?"i går":d.toLocaleDateString("da-DK",{day:"numeric",month:"short"}))+", "+d.toLocaleTimeString("da-DK",{hour:"2-digit",minute:"2-digit"})};
 const rf=id=>{const e=$(id);if(e){e.focus();try{e.setSelectionRange(1e4,1e4)}catch(x){}}};
@@ -240,10 +271,18 @@ function thumb(p){
  const z=17,n=2**z,x=Math.floor((p.ll[1]+180)/360*n),la=p.ll[0]*Math.PI/180,y=Math.floor((1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n);
  return"https://tile.openstreetmap.org/"+z+"/"+x+"/"+y+".png"}
 const hd=(ti,sub,x)=>'<div class="ph2"><div><h2 style="font-size:22px;margin:0">'+ti+'</h2><p class="mute" style="margin:0">'+sub+"</p></div>"+(x||"")+"</div>";
+const SV={folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',mail:'<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/>',doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',pause:'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',arr:'<path d="M5 12h14M12 5l7 7-7 7"/>'};
+const ic=(d,c,s)=>'<svg viewBox="0 0 24 24" width="'+(s||26)+'" height="'+(s||26)+'" fill="none" stroke="'+(c||"currentColor")+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+"</svg>";
+function spk(c,v){const m=Math.max(...v,1),l=v.map((y,i)=>(i/(v.length-1)*100).toFixed(1)+","+(34-(y/m)*28).toFixed(1)).join(" "),g="g"+c.slice(1);return'<svg class="spk" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".35"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><polygon points="0,40 '+l+' 100,40" fill="url(#'+g+')"/><polyline points="'+l+'" fill="none" stroke="'+c+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+const ser=f=>Array.from({length:7},(_,i)=>{const e=new Date();e.setHours(23,59,59,999);e.setDate(e.getDate()-(6-i));return live().filter(p=>f(p)&&(p.cr||0)<=e.getTime()).length});
 function stats(){
- const L0=live(),t=day(0),o=own();
- const c=[["📁","Aktive projekter",L0.filter(p=>p.s==="aktiv").length,"Godkendt og i gang"],["📅","Aftaler i dag",L0.filter(p=>p.aftDato===t&&!p.aftDone).length,"Se kalender →","aft"],["📨","Nye tilbud",L0.filter(p=>p.s==="tilbud").length,"Afventer svar"],o?["🧾","Afventer faktura",L0.filter(p=>p.s==="ikkefak").length,"Skal følges op"]:["⏸","På hold",L0.filter(p=>p.s==="hold").length,"Venter"]];
- return'<div class="stats">'+c.map(x=>'<div class="card st"><span class="ic">'+x[0]+'</span><div><div class="mute">'+x[1]+'</div><div class="big">'+x[2]+"</div>"+(x[4]?'<a href="#" data-go="'+x[4]+'">'+x[3]+"</a>":"<small>"+x[3]+"</small>")+"</div></div>").join("")+"</div>"}
+ const L0=live(),t=day(0),o=own(),n1=L0.filter(p=>p.s==="aktiv").length,nw=L0.filter(p=>p.s==="aktiv"&&(p.cr||0)>Date.now()-7*864e5).length;
+ const c=[
+  [ic(SV.folder,"#2b7bff"),"Aktive projekter",n1,nw>0?'<small style="color:var(--green)">↑ +'+nw+" siden sidste uge</small>":"<small>Godkendt og i gang</small>","#2b7bff",ser(p=>p.s==="aktiv")],
+  [ic(SV.cal,"#2e9b4f"),"Aftaler i dag",L0.filter(p=>p.aftDato===t&&!p.aftDone).length,'<a href="#" data-go="aft">Se kalender →</a>',"#2e9b4f",Array.from({length:7},(_,i)=>L0.filter(p=>p.aftDato===day(i-3)).length)],
+  [ic(SV.mail,"#f08a1c"),"Nye tilbud",L0.filter(p=>p.s==="tilbud").length,"<small>Afventer svar</small>","#f08a1c",ser(p=>p.s==="tilbud")],
+  o?[ic(SV.doc,"#d33b3b"),"Afventer faktura",L0.filter(p=>p.s==="ikkefak").length,"<small>Skal følges op</small>","#d33b3b",ser(p=>p.s==="ikkefak")]:[ic(SV.pause,"#d33b3b"),"På hold",L0.filter(p=>p.s==="hold").length,"<small>Venter</small>","#d33b3b",ser(p=>p.s==="hold")]];
+ return'<div class="stats">'+c.map(x=>'<div class="card st"><span class="ic">'+x[0]+'</span><div><div class="lb">'+x[1]+'</div><div class="big">'+x[2]+"</div>"+x[3]+"</div>"+spk(x[4],x[5])+"</div>").join("")+"</div>"}
 function bri(){
  const t=day(0),L0=live(),o=own();
  const ap=L0.filter(p=>p.aftDato&&!p.aftDone&&p.s!=="fak"&&p.s!=="ikkefak").sort((a,b)=>(a.aftDato+a.aftTid).localeCompare(b.aftDato+b.aftTid));
@@ -262,24 +301,58 @@ function bri(){
  $("#v-bri").querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();view=a.dataset.go;render()});
  $("#v-bri").querySelectorAll("[data-d]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const q=P.find(p=>p.id===b.dataset.d);q.aftDone=1;lg("Aftale markeret som overholdt",q.id);sv();render()});
  $("#v-bri").querySelectorAll("[data-f]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const q=P.find(p=>p.id===b.dataset.f);q.s="fak";lg("Markeret som faktureret",q.id);mk();sv();render();toast("Markeret som faktureret – markøren er nu grå")})}
+document.addEventListener("click",()=>document.querySelectorAll(".mn").forEach(x=>x.hidden=true));
+function openProj(id){curP=id;view="proj";render();try{window.scrollTo(0,0)}catch(e){}}
 function ov(){
  const L0=live(),emps=[...new Set(L0.map(p=>p.ansv).filter(Boolean))];
  if(!OS[sort])sort="dato";
- const op1=(v,l,c)=>'<option value="'+v+'"'+(c?" selected":"")+">"+l+"</option>";
+ const o1=(v,l,c)=>'<option value="'+v+'"'+(c?" selected":"")+">"+l+"</option>";
  $("#v-ov").innerHTML=hd("Oversigt","Alle dine projekter samlet ét sted.")+stats()+
- '<div class="fl"><input id="oq" type="search" placeholder="Søg på kunde, adresse eller projekt…" value="'+esc(oq)+'"><select id="os">'+op1("","Status: alle",!os)+Object.keys(S).map(k=>op1(k,S[k].t,os===k)).join("")+'</select><select id="om">'+op1("","Medarbejder: alle",!om)+emps.map(x=>op1(esc(x),esc(x),om===x)).join("")+'</select><select id="op">'+[["","Periode: alle"],["7","Oprettet seneste 7 dage"],["30","Seneste 30 dage"],["90","Seneste 90 dage"]].map(([v,l])=>op1(v,l,op===v)).join("")+'</select><select id="so">'+Object.keys(OS).map(k=>op1(k,"Sortér: "+OS[k][0],k===sort)).join("")+'</select><button id="og" aria-pressed="'+!!ovGrp+'">Grupper</button><button id="ov1" aria-pressed="'+(ovMode==="grid")+'">▦</button><button id="ov2" aria-pressed="'+(ovMode==="list")+'">☰</button></div><div id="ovr"></div>';
+ '<div class="fl2"><label class="sbox">'+ic(SV.search,"currentColor",20)+'<input id="oq" type="search" placeholder="Søg på kunde, adresse eller projekt…" value="'+esc(oq)+'"></label><select class="dd" id="os">'+o1("","Status",!os)+Object.keys(S).map(k=>o1(k,S[k].t,os===k)).join("")+'</select><select class="dd" id="om">'+o1("","Medarbejder",!om)+emps.map(x=>o1(esc(x),esc(x),om===x)).join("")+'</select><select class="dd" id="op">'+[["","Periode"],["7","Seneste 7 dage"],["30","Seneste 30 dage"],["90","Seneste 90 dage"]].map(([v,l])=>o1(v,l,op===v)).join("")+'</select><select class="dd" id="so">'+Object.keys(OS).map(k=>o1(k,"Sortér: "+OS[k][0],k===sort)).join("")+'</select><button class="dg" id="og" aria-pressed="'+!!ovGrp+'">Gruppér</button><div class="seg"><button id="ov1" aria-label="Gitter" aria-pressed="'+(ovMode==="grid")+'">'+ic(SV.grid,"currentColor",18)+'</button><button id="ov2" aria-label="Liste" aria-pressed="'+(ovMode==="list")+'">'+ic(SV.list,"currentColor",18)+"</button></div></div><div id=\"ovr\"></div>";
  $("#oq").oninput=e=>{oq=e.target.value;ovr()};
  [["os","os"],["om","om"],["op","op"],["so","sort"]].forEach(([id,v])=>$("#"+id).onchange=e=>{v==="os"?os=e.target.value:v==="om"?om=e.target.value:v==="op"?op=e.target.value:sort=e.target.value;ovr()});
  $("#og").onclick=()=>{ovGrp=ovGrp?0:1;ov()};$("#ov1").onclick=()=>{ovMode="grid";ov()};$("#ov2").onclick=()=>{ovMode="list";ov()};
+ $("#v-ov").querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();view=a.dataset.go;render()});
  ovr()}
 function ovr(){
  const l=live().filter(p=>(!os||p.s===os)&&(!om||p.ansv===om)&&(!op||(p.cr||0)>Date.now()-op*864e5)&&(!oq||[p.adr,p.by,p.kunde,p.tlf,p.lag,p.pap].join(" ").toLowerCase().includes(oq.toLowerCase())));
- const card=p=>'<div class="pc" tabindex="0" data-i="'+p.id+'"><div class="ci" style="background-image:url('+thumb(p)+')"><span class="pill" style="background:'+S[p.s].c+'">'+S[p.s].t+'</span></div><div class="pb"><b>'+esc(p.adr)+", "+esc(p.by)+'</b><span class="mute">'+esc(p.lag)+" tagpap"+(p.special?" · specialpap":"")+'</span><div class="pm"><span>📅 '+(p.aftDato?"Aftale: "+dd(p.aftDato):"Oprettet: "+dd(p.cr))+"</span><span>👤 Kunde: "+esc(p.kunde)+'</span></div><span style="color:var(--blue)">Se detaljer →</span></div></div>';
+ const SH={tilbud:"Tilbud",aktiv:"Aktiv",hold:"På hold",ikkefak:"Ikke faktureret",fak:"Faktureret"},d2=d=>d?new Date(d).toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"}):"";
+ const card=p=>'<div class="pc" tabindex="0" data-p="'+p.id+'"><div class="ci" style="background-image:url('+thumb(p)+')"><span class="pill2" style="color:'+S[p.s].c+'"><i class="dot" style="background:'+S[p.s].c+'"></i>'+SH[p.s]+'</span><button class="mnb" aria-label="Flere valg">'+ic(SV.more,"currentColor",18)+'</button><div class="mn" hidden><button data-a="p">Se detaljer</button><button data-a="k">Vis på kort</button><button data-a="e">Rediger</button></div></div><div class="pb"><b>'+esc(p.adr)+", "+esc(p.by)+'</b><span class="mute">'+esc(p.lag)+" tagpap"+(p.special?" · specialpap":"")+'</span><div class="pm"><span>'+ic(SV.cal,"currentColor",15)+" <b>"+(p.aftDato?"Aftale: ":"Oprettet: ")+"</b>"+d2(p.aftDato||p.cr)+"</span><span>"+ic(SV.user,"currentColor",15)+" Kunde: "+esc(p.kunde)+'</span></div><div class="pf">'+(p.s==="aktiv"&&p.prog>0?'<div class="pr"><div class="bar2"><i style="width:'+p.prog+'%"></i></div><span class="mute">'+p.prog+"%</span></div>":"<span></span>")+'<button class="sd" data-a="p">Se detaljer '+ic(SV.arr,"currentColor",14)+"</button></div></div></div>";
  const grid=a=>'<div class="pg'+(ovMode==="list"?" list":"")+'">'+a.map(card).join("")+"</div>";
  const h=ovGrp?["aktiv","tilbud","hold","ikkefak","fak"].map(k=>{const g=l.filter(p=>p.s===k).sort(OS[sort][1]);return g.length?'<h3><span class="dot" style="background:'+S[k].c+'"></span>'+S[k].t+" ("+g.length+")</h3>"+grid(g):""}).join(""):grid(l.sort(OS[sort][1]));
- $("#ovr").innerHTML=(l.length?h:'<p class="mute">Ingen projekter matcher.</p>')+(can("e")?'<div class="pg" style="margin-top:14px"><div class="pc new" id="onew"><span style="font-size:28px">＋</span><b>Opret nyt projekt</b><span class="mute">Tilføj et nyt projekt til din oversigt</span><button class="primary">+ Nyt projekt</button></div></div>':"");
- go($("#ovr"));
+ const nw=can("e")?'<div class="pc new" id="onew"><span class="plus">'+ic('<path d="M12 5v14M5 12h14"/>',"#167bfd",26)+'</span><b>Opret nyt projekt</b><span class="mute">Tilføj et nyt projekt til din oversigt</span><button class="primary">+ Nyt projekt</button></div>':"";
+ $("#ovr").innerHTML=l.length?(ovGrp?h+(nw?'<div class="pg" style="margin-top:14px">'+nw+"</div>":""):h.replace(/<\/div>$/,nw+"</div>")):'<p class="mute">Ingen projekter matcher.</p>'+(nw?'<div class="pg">'+nw+"</div>":"");
+ const root=$("#ovr");
+ root.querySelectorAll(".pc[data-p]").forEach(c=>{c.onclick=()=>openProj(c.dataset.p);c.onkeydown=ev=>{if(ev.key==="Enter")openProj(c.dataset.p)}});
+ root.querySelectorAll(".mnb").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const m=b.nextElementSibling,was=m.hidden;document.querySelectorAll(".mn").forEach(x=>x.hidden=true);m.hidden=!was});
+ root.querySelectorAll("[data-a]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();document.querySelectorAll(".mn").forEach(x=>x.hidden=true);const id=b.closest(".pc").dataset.p,a=b.dataset.a;if(a==="p")openProj(id);else if(a==="k")select(id);else{pNote="";pPhoto=null;openForm(P.find(x=>x.id===id))}});
  if($("#onew"))$("#onew").onclick=()=>{pNote="";pPhoto=null;openForm(null)}}
+function proj(){
+ const p=live().find(x=>x.id===curP),e=can("e"),o=own();
+ if(!p){view="ov";render();return}
+ const kv=(k,v)=>v?'<div class="kv"><span class="mute">'+k+"</span><span>"+esc(v)+"</span></div>":"";
+ const bl=Object.keys(BL).filter(k=>p.blik[k].on).map(k=>kv(BL[k],BF.map(([f,l])=>p.blik[k][f]?l.toLowerCase()+" "+p.blik[k][f]:"").filter(Boolean).join(", ")||"–")).join("");
+ const adr=p.adr+", "+p.pnr+" "+p.by;
+ $("#v-proj").innerHTML='<div class="ph2"><button id="pb">← Tilbage til oversigten</button><div class="acts" style="margin:0"><button id="pk">Vis på kort</button><button id="ped"'+(e?"":" disabled")+'>Rediger</button><button id="pdel"'+(can("d")?"":" disabled")+">Slet projekt</button></div></div>"+
+ '<div class="card"><div class="ph2" style="margin:0"><div><h2 style="font-size:24px;margin:0">'+esc(p.adr)+", "+esc(p.by)+'</h2><div class="mute">'+esc(p.lag)+" tagpap"+(p.special?" · specialpap":"")+" · Kunde: "+esc(p.kunde)+'</div></div><label>Status<select id="pst"'+(e?"":" disabled")+">"+Object.keys(S).map(k=>'<option value="'+k+'"'+(k===p.s?" selected":"")+">"+S[k].t+"</option>").join("")+"</select></label></div>"+(p.prog>0?'<div class="pr" style="margin-top:12px"><div class="bar2"><i style="width:'+p.prog+'%"></i></div><span class="mute">Fremdrift '+p.prog+"%</span></div>":"")+"</div>"+
+ '<div class="pgrid"><div class="card"><h3>Kunde</h3>'+kv("Navn",p.kunde)+kv("Telefon",p.tlf)+kv("Adresse",adr)+kv("Samarbejdspartner",p.part)+kv("Partnerens tlf.",p.partTlf)+"</div>"+
+ '<div class="card"><h3>Opgave</h3>'+kv("Tagpap",p.lag+(p.special?" (specialpap/farver)":"")+(p.pap?" – "+p.pap:""))+kv("Areal",p.m2?p.m2+" m²":"")+kv("Udfører",p.ansv)+kv("Oprettet af",p.opret)+kv("Oprettet",p.cr?dt(p.cr):"")+"</div>"+
+ '<div class="card"><h3>Blik</h3>'+(bl||'<p class="mute" style="margin:0">Intet blik valgt.</p>')+"</div>"+
+ '<div class="card"><h3>Aftale'+(o?" og økonomi":"")+"</h3>"+kv("Aftale",p.aftDato?dd(p.aftDato)+" "+p.aftTid+" "+p.aftTekst:"")+kv("Tilbud givet",p.tilbudDato?dd(p.tilbudDato):"")+(p.s==="tilbud"?kv("Frist for tilbud",p.tilbudFrist?dd(p.tilbudFrist):""):"")+(o?kv("Tilbudsbeløb",kr(p.tilbud))+kv("Fakturanr.",p.fakNr):"")+"</div>"+
+ '<div class="card"><h3>Find huset</h3><div class="acts" style="margin-top:0"><a class="btn" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint='+p.ll[0]+","+p.ll[1]+'" target="_blank" rel="noopener">Street View</a><button id="psf">Skråfoto</button><button id="pkr">Krak</button></div><div class="acts" id="psm" hidden>'+SM(p)+'</div><div class="acts" id="pkm" hidden>'+KM(p)+"</div></div>"+
+ '<div class="card"><h3>Noter</h3><ul class="n">'+(p.noter.length?p.noter.slice().reverse().map(n=>"<li><small>"+dt(n.t)+" · "+esc(n.by)+"</small><br>"+esc(n.x)+"</li>").join(""):'<li class="mute">Ingen noter endnu</li>')+'</ul><textarea id="pnt" rows="2" placeholder="Skriv en note"'+(e?"":" disabled")+'></textarea><div class="acts"><button id="pnb"'+(e?"":" disabled")+">Gem note</button></div></div>"+
+ '<div class="card" style="grid-column:1/-1"><h3>Billeder</h3><div class="th">'+p.fotos.map((s,i)=>'<img src="'+s+'" data-i="'+i+'" alt="Foto '+(i+1)+'">').join("")+'</div><label class="btn" style="flex-direction:row;color:var(--ink);display:inline-flex">Tilføj billede<input type="file" id="pph" accept="image/*" multiple hidden'+(e?"":" disabled")+"></label></div></div>";
+ $("#pb").onclick=()=>{view="ov";render()};$("#pk").onclick=()=>select(p.id);
+ $("#ped").onclick=()=>{pNote="";pPhoto=null;openForm(p)};
+ $("#pst").onchange=ev=>{p.s=ev.target.value;lg("Status ændret til "+S[p.s].t,p.id);mk();sv();render()};
+ $("#psf").onclick=()=>{$("#psm").hidden=!$("#psm").hidden;$("#pkm").hidden=true};$("#pkr").onclick=()=>{$("#pkm").hidden=!$("#pkm").hidden;$("#psm").hidden=true};
+ $("#pnb").onclick=()=>{const x=$("#pnt").value.trim();if(!x)return;p.noter.push({t:Date.now(),by:me,x});lg("Ny note tilføjet",p.id);sv();render()};
+ $("#pph").onchange=async ev=>{for(const f of ev.target.files){const s=await rs(f);if(s)p.fotos.push(s)}sv();render()};
+ $("#v-proj").querySelectorAll(".th img").forEach(i=>i.onclick=()=>{lbP=p;lbI=+i.dataset.i;$("#lbi").src=p.fotos[lbI];$("#lbd").disabled=!e;$("#lb").showModal()});
+ $("#pdel").onclick=function(){const b=this;
+  if(b.dataset.armed){p.del=Date.now();p.delBy=me;lg("Projekt slettet",p.id);curP=null;view="ov";sv();render();toast("Flyttet til Slettede projekter (slettes helt efter 7 dage)");return}
+  let n=3;b.disabled=true;b.textContent="Vent "+n+" sek …";
+  const t=setInterval(()=>{n--;if(n>0){b.textContent="Vent "+n+" sek …";return}clearInterval(t);b.disabled=false;b.dataset.armed=1;b.textContent="Tryk igen for at slette";b.classList.add("danger")},1000)}}
 function aft(){
  const l=live().filter(p=>p.aftDato&&!p.aftDone).sort((a,b)=>(a.aftDato+a.aftTid).localeCompare(b.aftDato+b.aftTid)),t=day(0);
  $("#v-aft").innerHTML=hd("Aftaler","Alle kommende og overskredne aftaler.")+'<div class="card tbl">'+(l.length?"<table><tbody>"+l.map(p=>'<tr data-i="'+p.id+'" style="cursor:pointer"><td>'+dd(p.aftDato)+" "+esc(p.aftTid)+(p.aftDato<t?' <span class="pill" style="background:var(--red)">overskredet</span>':"")+"</td><td><b>"+esc(p.aftTekst||"Aftale")+"</b><br><small>"+esc(p.adr)+", "+esc(p.by)+" · "+esc(p.kunde)+"</small></td></tr>").join("")+"</tbody></table>":'<p class="mute">Ingen aftaler. Tilføj dato og tid, når du opretter eller redigerer et projekt.</p>')+"</div>";
@@ -308,7 +381,7 @@ f.innerHTML='<h2 id="ft"></h2><fieldset><legend>1. Kunde</legend><div class="gri
 '<fieldset><legend>2. Samarbejdspartner (hvis I laver det for fx en tømrer)</legend><div class="grid">'+fl("part","Navn")+fl("partTlf","Telefon","tel")+"</div></fieldset>"+
 '<fieldset><legend>3. Tagpap</legend><div class="grid"><label>Løsning<select name="lag"><option>1 lag</option><option>2 lag</option></select></label><label class="inl"><input type="checkbox" name="special">Specialpap / farver</label></div><label>Pap (fritekst)<textarea name="pap" rows="2"></textarea></label></fieldset>'+
 '<fieldset><legend>4. Blik</legend><div class="acts" id="bt">'+Object.keys(BL).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="false" class="tg">'+BL[k]+"</button>").join("")+"</div>"+Object.keys(BL).map(k=>'<div class="bs" id="bs_'+k+'" hidden><b>'+BL[k]+'</b><div class="grid">'+BF.map(([x,l])=>fl("b_"+k+"_"+x,l)).join("")+"</div></div>").join("")+"</fieldset>"+
-'<fieldset><legend>5. Opgave</legend><div class="grid">'+fl("m2","Areal (m²)","number",'min="0" step="any"')+fl("ansv","Udføres af")+fl("opret","Oprettet af")+'<label>Status<select name="s">'+Object.keys(S).map(k=>'<option value="'+k+'">'+S[k].t+"</option>").join("")+"</select></label></div></fieldset>"+
+'<fieldset><legend>5. Opgave</legend><div class="grid">'+fl("m2","Areal (m²)","number",'min="0" step="any"')+fl("prog","Fremdrift (%)","number",'min="0" max="100"')+fl("ansv","Udføres af")+fl("opret","Oprettet af")+'<label>Status<select name="s">'+Object.keys(S).map(k=>'<option value="'+k+'">'+S[k].t+"</option>").join("")+"</select></label></div></fieldset>"+
 '<fieldset><legend>6. Tilbud og faktura</legend><div class="grid">'+fl("tilbud","Tilbudsbeløb (kr.)","number",'min="0"')+fl("tilbudDato","Dato for tilbud","date")+fl("tilbudFrist","Frist for at give tilbud","date")+fl("fakNr","Fakturanummer")+"</div></fieldset>"+
 '<fieldset><legend>7. Aftale</legend><div class="grid">'+fl("aftDato","Dato","date")+fl("aftTid","Tidspunkt","time")+fl("aftTekst","Hvad skal der ske?")+"</div></fieldset>"+
 '<div class="acts"><button type="button" id="geo">Find adressen på kortet</button><button type="button" id="pick">Vælg på kortet</button><span class="mute" id="pos"></span></div><div class="acts" style="justify-content:flex-end"><button type="button" id="cancel">Annuller</button><button class="primary">Gem projekt</button></div>';
@@ -336,10 +409,10 @@ f.onsubmit=e=>{
  if(!newLL){$("#pos").textContent="Find adressen på kortet først";return}
  const d=new FormData(f),g=n=>d.get(n)||"",blik={};
  Object.keys(BL).forEach(k=>{blik[k]={on:f.querySelector('.tg[data-k="'+k+'"]').getAttribute("aria-pressed")==="true"};BF.forEach(([x])=>blik[k][x]=g("b_"+k+"_"+x))});
- const o={adr:g("adr"),pnr:g("pnr"),by:g("by"),kunde:g("kunde"),tlf:g("tlf"),part:g("part"),partTlf:g("partTlf"),opret:g("opret"),ansv:g("ansv"),m2:+g("m2")||0,s:g("s"),ll:newLL,lag:g("lag"),special:d.get("special")?1:0,pap:g("pap"),blik,tilbud:g("tilbud"),tilbudDato:g("tilbudDato"),fakNr:g("fakNr"),aftDato:g("aftDato"),aftTid:g("aftTid"),aftTekst:g("aftTekst"),tilbudFrist:g("tilbudFrist")};
+ const o={adr:g("adr"),pnr:g("pnr"),by:g("by"),kunde:g("kunde"),tlf:g("tlf"),part:g("part"),partTlf:g("partTlf"),opret:g("opret"),ansv:g("ansv"),m2:+g("m2")||0,prog:+g("prog")||0,s:g("s"),ll:newLL,lag:g("lag"),special:d.get("special")?1:0,pap:g("pap"),blik,tilbud:g("tilbud"),tilbudDato:g("tilbudDato"),fakNr:g("fakNr"),aftDato:g("aftDato"),aftTid:g("aftTid"),aftTekst:g("aftTekst"),tilbudFrist:g("tilbudFrist")};
  const old=editId&&P.find(p=>p.id===editId);if(!own()){o.tilbud=old?old.tilbud:"";o.fakNr=old?old.fakNr:""}o.aftDone=old&&old.aftDato===o.aftDato&&old.aftTid===o.aftTid?old.aftDone:0;let id=editId;
  if(id)Object.assign(P.find(p=>p.id===id),o);else{id="p"+Date.now();P.push(Object.assign({id,cr:Date.now(),op:0,noter:pNote?[{t:Date.now(),by:me,x:pNote}]:[],fotos:pPhoto?[pPhoto]:[],del:0},o));pNote="";pPhoto=null}
- setPos(null);mk();sv();$("#dlg").close();filter=null;lg(editId?"Projekt opdateret":"Projekt oprettet",id);select(id);toast("Projektet er gemt")};
+ setPos(null);mk();sv();$("#dlg").close();filter=null;lg(editId?"Projekt opdateret":"Projekt oprettet",id);if(view==="proj")render();else select(id);toast("Projektet er gemt")};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,pPhoto=null,pNote="";
 $("#ai0").onclick=()=>{if(!can("e")){toast("Du har ikke adgang til at oprette");return}
  pNote="";pPhoto=null;$("#tx").value="";$("#ast").textContent=SR?"":"Din browser kan ikke optage tale. Brug billede, eller skriv teksten (på telefon kan du bruge tastaturets mikrofon).";$("#mic").textContent="Indtal";$("#ai").showModal()};
